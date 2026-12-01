@@ -1,0 +1,2810 @@
+<!DOCTYPE html>
+<html lang="km" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO, Canonical & Social Meta Tags -->
+    <title>Tano Garden - ចម្ការតាណូ</title>
+    <meta name="description" content="Tano Garden offers fresh plants and flowers directly from the farm in Ta Khmau, Kandal, Cambodia with reasonable prices and nationwide delivery.">
+    <link rel="canonical" href="https://tanogarden.com/">
+    <meta property="og:title" content="Tano Garden - Bring Nature Into Your Home">
+    <meta property="og:description" content="100% natural plants and flowers, locally grown in Cambodia with fast delivery.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tanogarden.com/">
+    <meta property="og:image" content="https://tanogarden.com/images/mango.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tano Garden - ចម្ការតាណូ">
+    <meta name="twitter:description" content="Fresh plants and flowers directly from the farm in Cambodia.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        khmer: ['"Kantumruy Pro"', 'sans-serif'],
+                    },
+                    animation: {
+                        blob: "blob 9s infinite",
+                        fadeInUp: "fadeInUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards",
+                        float: "float 15s infinite ease-in-out",
+                    },
+                    keyframes: {
+                        blob: {
+                            "0%": { transform: "translate(0px, 0px) scale(1)" },
+                            "33%": { transform: "translate(24px, -36px) scale(1.06)" },
+                            "66%": { transform: "translate(-16px, 16px) scale(0.95)" },
+                            "100%": { transform: "translate(0px, 0px) scale(1)" }
+                        },
+                        fadeInUp: {
+                            "0%": { opacity: 0, transform: "translateY(24px) scale(0.98)" },
+                            "100%": { opacity: 1, transform: "translateY(0) scale(1)" }
+                        },
+                        float: {
+                            "0%": { transform: "translateY(0) rotate(0deg)", opacity: 0.25 },
+                            "50%": { transform: "translateY(-16px) rotate(4deg)", opacity: 0.5 },
+                            "100%": { transform: "translateY(0) rotate(0deg)", opacity: 0.25 }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Icons (version pinned) -->
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+    <style>
+        /* Base Typography */
+        body { font-family: 'Kantumruy Pro', sans-serif; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FAF9F6; }
+        .dark ::-webkit-scrollbar-track { background: #1C2321; }
+        ::-webkit-scrollbar-thumb { background: #84A98C; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #52796F; }
+
+        /* Keyframes */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(18px) scale(0.98); }
+            to   { opacity: 1; transform: none; }
+        }
+        @keyframes drawerIn {
+            from { transform: translateX(100%); }
+            to   { transform: none; }
+        }
+        @keyframes cartBump {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.22); }
+        }
+
+        /* Seamless Marquee Address Bar (pauses on hover/focus) */
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 32s linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-track,
+        .marquee-wrapper:focus-within .marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* Plant Vine Scroll Animation */
+        .plant-vine-path { stroke-dasharray: 1000; transition: stroke-dashoffset 0.1s linear; }
+
+        /* Water Droplet Card Hover Effect */
+        .water-droplet { transition: transform 0.4s ease-out, opacity 0.4s ease-out; opacity: 0; }
+        .group:hover .water-droplet { opacity: 1; transform: translateY(12px); }
+
+        /* Logo Hover */
+        .logo-group:hover .logo-icon { transform: scale(1.1); }
+        .logo-group:hover .logo-text { color: #354F52; }
+
+        /* Parallax Blobs */
+        .parallax-blob { transition: transform 0.12s ease-out; }
+
+        /* Utility Helpers */
+        .animation-delay-2000 { animation-delay: 2s; }
+        .glass-nav { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+        .hover-blur-bg:hover .bg-image { filter: brightness(0.92); }
+
+        /* Modal & Drawer Entrance Animations */
+        .modal-panel { animation: modalIn 0.28s ease-out; }
+        .drawer-panel { animation: drawerIn 0.28s ease-out; }
+        .cart-bump { animation: cartBump 0.3s ease-out; }
+
+        /* Hide number-input arrows on quantity box */
+        .qty-input::-webkit-outer-spin-button,
+        .qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .qty-input { -moz-appearance: textfield; appearance: textfield; }
+
+        /* Accessibility: Respect Reduced Motion Preference */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            .animate-blob,
+            .animate-float,
+            .animate-fadeInUp,
+            .marquee-track,
+            .modal-panel,
+            .drawer-panel,
+            .cart-bump {
+                animation: none !important;
+                transition: none !important;
+            }
+            .marquee-wrapper { overflow-x: auto; }
+            .marquee-duplicate { display: none !important; }
+        }
+
+        /* Print Styles: Print Only the Receipt Cleanly */
+        @media print {
+            body * { visibility: hidden !important; }
+            #receipt-modal,
+            #receipt-modal * { visibility: visible !important; }
+            #receipt-modal {
+                position: fixed !important;
+                inset: 0 !important;
+                background: #ffffff !important;
+                display: block !important;
+                padding: 0 !important;
+            }
+            #receipt-modal .modal-panel {
+                box-shadow: none !important;
+                max-width: 100% !important;
+                max-height: none !important;
+                color: #000 !important;
+                background: #fff !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body id="top" class="bg-[#FAF9F6] text-[#4A4E4D] dark:bg-[#1C2321] dark:text-[#EAE8E2] transition-colors duration-300 pb-32 selection:bg-[#E07A5F] selection:text-white">
+
+    <!-- Accessible Toast Notification -->
+    <div id="toast" role="status" aria-live="polite" class="fixed top-24 left-1/2 -translate-x-1/2 z-[180] px-5 py-3 rounded-full bg-[#354F52] text-white text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2 flex items-center gap-3">
+        <span id="toast-message"></span>
+        <button id="toast-action" type="button" class="hidden underline text-[#F4A261] hover:text-white pointer-events-auto font-bold"></button>
+    </div>
+
+    <!-- Floating Background Elements (Parallax) -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-35" aria-hidden="true">
+        <i data-lucide="leaf" class="absolute text-[#84A98C] animate-float parallax-blob" data-speed="0.04" style="top: 15%; left: 5%; width: 44px; height: 44px; animation-delay: 0s;"></i>
+        <i data-lucide="leaf" class="absolute text-[#52796F] animate-float parallax-blob" data-speed="0.06" style="top: 50%; right: 10%; width: 56px; height: 56px; animation-delay: 4s;"></i>
+        <i data-lucide="flower-2" class="absolute text-[#F4A261] animate-float parallax-blob" data-speed="0.03" style="bottom: 12%; left: 15%; width: 38px; height: 38px; animation-delay: 7s;"></i>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-4 sm:py-5">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
+            <!-- Semantic Logo Link -->
+            <a href="#top" class="logo-group flex items-center gap-2.5 sm:gap-3 group select-none transition-all duration-300">
+                <div class="logo-icon w-10 h-10 sm:w-11 sm:h-11 bg-[#52796F] dark:bg-[#84A98C] rounded-full flex items-center justify-center text-white shadow-md transition-transform duration-300 flex-shrink-0">
+                    <i data-lucide="leaf" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <span id="nav-title" class="logo-text text-lg sm:text-xl md:text-2xl font-bold tracking-tight transition-colors duration-300 whitespace-nowrap text-[#52796F] dark:text-[#84A98C]">
+                    ចម្ការតាណូ
+                </span>
+            </a>
+
+            <!-- Search (Desktop) -->
+            <div class="hidden lg:flex items-center rounded-full px-5 py-2.5 border shadow-sm focus-within:shadow-md focus-within:border-[#84A98C] transition-all duration-300 w-80 bg-[#F2F0EB] border-[#E0DCD3] text-[#4A4E4D] dark:bg-[#3E4E4A] dark:border-[#526660] dark:text-white relative">
+                <i data-lucide="search" class="text-[#84A98C] w-5 h-5 flex-shrink-0"></i>
+                <input type="text" id="desktop-search" enterkeyhint="search" autocapitalize="off" autocomplete="off" placeholder="ស្វែងរក..." aria-label="Search products" class="bg-transparent border-none outline-none ml-3 w-full text-sm font-medium placeholder-gray-400">
+                <button type="button" id="desktop-search-clear" aria-label="Clear search" class="hidden text-gray-400 hover:text-gray-600 dark:hover:text-white ml-1">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <div id="desktop-suggestions" class="hidden absolute top-full left-0 w-full mt-2 bg-white dark:bg-[#2D3A37] border border-gray-100 dark:border-[#3E4E4A] rounded-2xl shadow-xl z-50 overflow-hidden max-h-64 overflow-y-auto"></div>
+            </div>
+
+            <!-- Controls (Orders, Theme, Language, Phone, Mobile Search) -->
+            <div class="flex items-center gap-0.5 sm:gap-2">
+                <button type="button" onclick="openOrdersModal()" aria-label="Order History" class="relative p-2 sm:p-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors" title="Order History">
+                    <i data-lucide="receipt" class="w-5 h-5 text-[#52796F] dark:text-[#84A98C]"></i>
+                    <span id="orders-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#E76F51]"></span>
+                </button>
+                <button type="button" onclick="toggleTheme()" aria-label="Toggle Theme" class="p-2 sm:p-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors" title="Toggle Theme">
+                    <i id="theme-icon" data-lucide="moon" class="w-5 h-5 text-[#2F3E46]"></i>
+                </button>
+                <button type="button" onclick="toggleLanguage()" aria-label="Change Language" class="px-2.5 py-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors flex items-center gap-1 text-xs font-bold text-[#52796F] dark:text-[#84A98C]" title="Change Language">
+                    <i data-lucide="globe" class="w-4 h-4"></i>
+                    <span id="lang-pill">EN</span>
+                </button>
+
+                <div class="hidden md:flex flex-col items-end text-xs font-semibold ml-1">
+                    <a id="nav-phone-link" href="tel:+85517912024" aria-label="Call Us" class="flex items-center gap-1 hover:text-[#E76F51] transition-colors text-[#52796F] dark:text-[#84A98C]">
+                        <i data-lucide="phone" class="w-3.5 h-3.5"></i> <span id="nav-phone-text">017 912 024</span>
+                    </a>
+                </div>
+
+                <button type="button" aria-label="Mobile Search" class="lg:hidden p-2 sm:p-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10" onclick="focusSearch()">
+                    <i data-lucide="search" class="w-5 h-5 text-[#52796F] dark:text-[#84A98C]"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-28 sm:pt-36 pb-10 sm:pb-14 px-4">
+        <!-- Soft Background Blobs (reduced GPU blur for smooth mobile rendering) -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+            <div class="absolute inset-0 z-0 bg-gradient-to-b from-[#FAF9F6] to-[#EAE8E2] dark:from-[#1C2321] dark:to-[#2D3A37]"></div>
+            <div class="absolute top-20 right-0 w-72 h-72 bg-[#84A98C] rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob parallax-blob" data-speed="-0.02"></div>
+            <div class="absolute bottom-16 left-0 w-72 h-72 bg-[#F4A261] rounded-full mix-blend-multiply filter blur-3xl opacity-15 animate-blob animation-delay-2000 parallax-blob" data-speed="0.02"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto relative z-[45] text-center px-2 sm:px-4">
+            <h1 id="hero-title" class="text-3xl sm:text-5xl md:text-6xl font-bold mb-4 sm:mb-6 leading-tight tracking-tight text-[#52796F] dark:text-[#84A98C]">
+                នាំយកធម្មជាតិ ចូលក្នុងគេហដ្ឋានរបស់អ្នក
+            </h1>
+
+            <p id="hero-subtitle" class="text-base sm:text-lg md:text-xl mb-7 sm:mb-10 max-w-2xl mx-auto leading-relaxed font-light text-gray-500 dark:text-gray-400">
+                ផ្តល់ជូននូវរុក្ខជាតិ និងផ្កាស្រស់ៗពីចម្ការផ្ទាល់ ជាមួយនឹងតម្លៃសមរម្យ និងសេវាកម្មដឹកជញ្ជូនរហ័សទាន់ចិត្ត។
+            </p>
+
+            <!-- Promo Card -->
+            <button type="button" onclick="openModal('promo-modal')" class="group transform hover:scale-[1.02] transition-transform duration-300 cursor-pointer inline-block w-full max-w-md mx-auto text-left">
+                <div class="bg-gradient-to-r from-[#52796F] to-[#84A98C] text-white p-5 sm:p-7 rounded-[2rem] shadow-xl shadow-[#52796F]/20 flex items-center justify-between gap-4 sm:gap-6 border border-white/20 relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-36 h-36 bg-[#F4A261] rounded-full blur-3xl opacity-30"></div>
+                    <div class="flex items-center gap-4 sm:gap-5 relative z-10">
+                        <div class="bg-white/20 p-3.5 rounded-full flex-shrink-0 backdrop-blur-md">
+                            <i data-lucide="gift" class="w-7 h-7 text-white"></i>
+                        </div>
+                        <div>
+                            <p id="promo-subtitle" class="text-xs font-bold text-white/85 uppercase tracking-widest mb-1">ការផ្តល់ជូនពិសេស</p>
+                            <h2 id="promo-title" class="text-xl sm:text-2xl font-bold">ទិញ ៥០ ថែម ១</h2>
+                        </div>
+                    </div>
+                    <div class="bg-white/20 p-2.5 rounded-full relative z-10 transition-transform duration-300 group-hover:translate-x-1">
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </div>
+                </div>
+            </button>
+
+            <!-- Mobile Search -->
+            <div class="mt-7 sm:mt-10 lg:hidden max-w-md mx-auto relative">
+                <div class="flex items-center rounded-2xl px-4 py-3.5 shadow-md border focus-within:border-[#84A98C] transition-all bg-[#F2F0EB] border-[#E0DCD3] text-[#4A4E4D] dark:bg-[#3E4E4A] dark:border-[#526660] dark:text-white">
+                    <i data-lucide="search" class="text-[#84A98C] w-5 h-5 flex-shrink-0"></i>
+                    <input id="mobile-search" type="text" enterkeyhint="search" autocapitalize="off" autocomplete="off" aria-label="Search mobile" placeholder="ស្វែងរក..." class="bg-transparent border-none outline-none ml-3 w-full text-base placeholder-gray-400">
+                    <button type="button" id="mobile-search-clear" aria-label="Clear search" class="hidden text-gray-400 hover:text-gray-600 dark:hover:text-white ml-1">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div id="mobile-suggestions" class="hidden absolute top-full left-0 w-full mt-2 bg-white dark:bg-[#2D3A37] border border-gray-100 dark:border-[#3E4E4A] rounded-2xl shadow-xl z-50 overflow-hidden max-h-60 overflow-y-auto text-left"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Category Switcher & Sorting -->
+    <div id="category-sticky" class="sticky top-14 sm:top-[4.25rem] z-40 backdrop-blur-xl py-3 sm:py-5 border-b transition-all duration-300 border-[#EAE8E2] bg-[#FAF9F6]/85 dark:border-[#2D3A37] dark:bg-[#1C2321]/85">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4">
+            <!-- Category Switcher -->
+            <div class="max-w-xs sm:max-w-md w-full flex p-1.5 rounded-full relative shadow-inner bg-[#EAE8E2] dark:bg-[#2F3E46]" role="tablist" aria-label="Product Categories">
+                <button type="button" role="tab" aria-selected="true" onclick="setCategory('plant')" id="btn-plant" class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-sm sm:text-base font-bold transition-all duration-300 bg-white text-[#354F52] shadow-sm dark:bg-[#52796F] dark:text-white">
+                    <i data-lucide="leaf" class="w-4 h-4"></i> <span id="cat-plant-text">រុក្ខជាតិ</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" onclick="setCategory('flower')" id="btn-flower" class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-sm sm:text-base font-bold transition-all duration-300 text-gray-500 hover:text-[#E76F51] dark:text-gray-400">
+                    <i data-lucide="flower-2" class="w-4 h-4"></i> <span id="cat-flower-text">ផ្កា</span>
+                </button>
+            </div>
+
+            <!-- Sorting -->
+            <div class="flex items-center gap-2 sm:gap-3 w-full md:w-auto overflow-x-auto pb-0.5">
+                <span id="sort-label" class="text-xs sm:text-sm font-bold text-gray-400 whitespace-nowrap">តម្រៀបតាម:</span>
+                <button type="button" id="sort-default" onclick="sortProducts(null)" class="px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors whitespace-nowrap bg-[#52796F] text-white border-[#52796F]">លំនាំដើម</button>
+                <button type="button" id="sort-asc" onclick="sortProducts('price-asc')" class="px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-[#2D3A37] border border-gray-200 dark:border-[#3E4E4A] hover:border-[#52796F] transition-colors whitespace-nowrap">តម្លៃ ទាប-ខ្ពស់</button>
+                <button type="button" id="sort-desc" onclick="sortProducts('price-desc')" class="px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-[#2D3A37] border border-gray-200 dark:border-[#3E4E4A] hover:border-[#52796F] transition-colors whitespace-nowrap">តម្លៃ ខ្ពស់-ទាប</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Showcase Grid -->
+    <main id="products" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-12 min-h-[55vh] scroll-mt-44">
+        <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
+            <!-- Skeleton Loader (replaced immediately after catalog init) -->
+            <div class="rounded-[1.5rem] sm:rounded-[2rem] bg-gray-200/70 dark:bg-[#2D3A37] aspect-[3/4] animate-pulse"></div>
+            <div class="rounded-[1.5rem] sm:rounded-[2rem] bg-gray-200/70 dark:bg-[#2D3A37] aspect-[3/4] animate-pulse"></div>
+            <div class="rounded-[1.5rem] sm:rounded-[2rem] bg-gray-200/70 dark:bg-[#2D3A37] aspect-[3/4] animate-pulse hidden md:block"></div>
+            <div class="rounded-[1.5rem] sm:rounded-[2rem] bg-gray-200/70 dark:bg-[#2D3A37] aspect-[3/4] animate-pulse hidden lg:block"></div>
+        </div>
+    </main>
+
+    <!-- Custom Plant Request Service Banner -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+        <div class="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-gradient-to-br from-[#354F52] via-[#52796F] to-[#84A98C] p-6 sm:p-10 md:p-12 text-white shadow-2xl shadow-[#52796F]/20 border border-white/15">
+            <div class="absolute -top-16 -right-16 w-48 h-48 bg-[#F4A261] rounded-full blur-3xl opacity-25 pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-white rounded-full blur-3xl opacity-10 pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-10 text-center md:text-left">
+                <div class="flex flex-col md:flex-row items-center gap-5 sm:gap-6">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center flex-shrink-0 shadow-lg">
+                        <i data-lucide="search-check" class="w-8 h-8 sm:w-10 sm:h-10 text-white"></i>
+                    </div>
+                    <div>
+                        <span id="req-banner-badge" class="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-white/15 text-white/95 mb-2.5">សេវាកម្មស្វែងរករុក្ខជាតិតាមតម្រូវការ</span>
+                        <h2 id="req-banner-title" class="text-xl sm:text-2xl md:text-3xl font-bold leading-snug mb-2">រកមិនឃើញរុក្ខជាតិដែលអ្នកចង់បានមែនទេ?</h2>
+                        <p id="req-banner-desc" class="text-sm sm:text-base text-white/85 font-light max-w-xl leading-relaxed">ប្រាប់ពួកយើងពីឈ្មោះដើមឈើ ឬផ្កាដែលអ្នកត្រូវការ! យើងរីករាយជួយស្វែងរក និងកម្ម៉ង់ជូនអ្នកតាមលទ្ធភាព។</p>
+                    </div>
+                </div>
+
+                <button type="button" onclick="openRequestModal()" class="w-full md:w-auto flex-shrink-0 bg-white text-[#2D4F1E] hover:bg-[#FAF9F6] px-7 py-4 rounded-2xl font-bold text-base shadow-xl transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2.5">
+                    <i data-lucide="sprout" class="w-5 h-5 text-[#52796F]"></i>
+                    <span id="req-banner-btn">ស្នើសុំស្វែងរក</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 mb-14 sm:mb-20">
+        <h2 id="faq-title" class="text-2xl font-bold mb-8 text-center text-[#52796F] dark:text-[#84A98C]">សំណួរដែលសួរញឹកញាប់ (FAQ)</h2>
+        <div class="space-y-4">
+            <div class="border border-gray-200 dark:border-[#3E4E4A] rounded-2xl overflow-hidden">
+                <button type="button" aria-expanded="false" onclick="toggleFaq(this)" class="w-full text-left p-5 bg-white dark:bg-[#2D3A37] font-bold flex justify-between items-center hover:bg-gray-50 dark:hover:bg-[#354F52] transition-colors">
+                    <span id="faq-1-q">តើមានសេវាដឹកជញ្ជូនដែរឬទេ?</span>
+                    <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 transition-transform duration-300 flex-shrink-0"></i>
+                </button>
+                <div class="hidden p-5 bg-[#FAF9F6] dark:bg-[#1C2321] text-gray-600 dark:text-gray-300 text-sm leading-relaxed border-t border-gray-100 dark:border-[#3E4E4A]">
+                    <span id="faq-1-a">បាទ/ចាស! យើងមានសេវាដឹកជញ្ជូន ២៥ ខេត្តក្រុង។ តម្លៃដឹកអាស្រ័យលើទីតាំងជាក់ស្តែង។</span>
+                </div>
+            </div>
+            <div class="border border-gray-200 dark:border-[#3E4E4A] rounded-2xl overflow-hidden">
+                <button type="button" aria-expanded="false" onclick="toggleFaq(this)" class="w-full text-left p-5 bg-white dark:bg-[#2D3A37] font-bold flex justify-between items-center hover:bg-gray-50 dark:hover:bg-[#354F52] transition-colors">
+                    <span id="faq-2-q">តើរុក្ខជាតិងាប់អាចប្តូរបានទេ?</span>
+                    <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 transition-transform duration-300 flex-shrink-0"></i>
+                </button>
+                <div class="hidden p-5 bg-[#FAF9F6] dark:bg-[#1C2321] text-gray-600 dark:text-gray-300 text-sm leading-relaxed border-t border-gray-100 dark:border-[#3E4E4A]">
+                    <span id="faq-2-a">យើងធានារុក្ខជាតិក្នុងរយៈពេល ៣ ថ្ងៃបន្ទាប់ពីទទួលបាន។ ប្រសិនបើមានបញ្ហា សូមថតរូបមកកាន់យើងខ្ញុំ។</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fixed Bottom Address Bar with Growing Vine -->
+    <div id="bottom-decor" class="transition-opacity duration-300">
+        <div class="fixed bottom-3 sm:bottom-5 left-0 right-0 z-40 pointer-events-none flex justify-center">
+            <div class="relative max-w-[94%] sm:max-w-md md:max-w-3xl w-full mx-auto">
+                <!-- Growing Vine Animation -->
+                <div class="absolute bottom-[88%] left-0 w-full h-14 pointer-events-none z-50 overflow-visible" aria-hidden="true">
+                    <div class="absolute bottom-0 left-0 transform -translate-x-1/2 translate-y-2.5">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="#8B4513" xmlns="http://www.w3.org/2000/svg"><path d="M4 6h16l-2 14H6L4 6z" /><path d="M2 4h20v2H2z" /></svg>
+                    </div>
+                    <svg class="w-full h-full overflow-visible" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="vineGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#84A98C" /><stop offset="100%" stop-color="#52796F" /></linearGradient>
+                        </defs>
+                        <path id="vine-path" d="M 10 35 Q 50 5, 100 35 T 200 35 T 300 35 T 400 35 T 500 35 T 600 35 T 800 35" fill="none" stroke="url(#vineGradient)" stroke-width="3.5" stroke-linecap="round" class="plant-vine-path" style="stroke-dasharray: 1000; stroke-dashoffset: 1000;"></path>
+                        <g class="leaf-group" style="transform: translate(20%, 20px) scale(0); transition: transform 0.4s;">
+                            <path d="M0 0 Q 10 -10, 20 0 Q 10 10, 0 0" fill="#84A98C" transform="rotate(-45)" />
+                        </g>
+                        <g class="leaf-group" style="transform: translate(45%, 20px) scale(0); transition: transform 0.4s;">
+                            <path d="M0 0 Q 10 -10, 20 0 Q 10 10, 0 0" fill="#84A98C" transform="rotate(45)" />
+                        </g>
+                        <g class="leaf-group" style="transform: translate(70%, 20px) scale(0); transition: transform 0.4s;">
+                            <path d="M0 0 Q 10 -10, 20 0 Q 10 10, 0 0" fill="#84A98C" transform="rotate(-45)" />
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Seamless Marquee Address Box -->
+                <div class="marquee-wrapper py-2.5 px-6 rounded-full shadow-2xl pointer-events-auto overflow-hidden border backdrop-blur-xl bg-white/95 border-green-100 text-[#2D4F1E] dark:bg-[#2D3A37]/95 dark:border-[#3E4E4A] dark:text-white" tabindex="0">
+                    <div class="marquee-track items-center">
+                        <span class="mx-6 flex items-center gap-2.5 text-xs sm:text-sm font-medium tracking-wide whitespace-nowrap">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-[#E76F51] flex-shrink-0"></i>
+                            <span class="shop-address-text"># ភូមិព្រែកកាត់ សង្កាត់តាក្ដុល ក្រុងតាខ្មៅ ខេត្តកណ្ដាល</span>
+                        </span>
+                        <span class="marquee-duplicate mx-6 flex items-center gap-2.5 text-xs sm:text-sm font-medium tracking-wide whitespace-nowrap" aria-hidden="true">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-[#E76F51] flex-shrink-0"></i>
+                            <span class="shop-address-text"># ភូមិព្រែកកាត់ សង្កាត់តាក្ដុល ក្រុងតាខ្មៅ ខេត្តកណ្ដាល</span>
+                        </span>
+                        <span class="marquee-duplicate mx-6 flex items-center gap-2.5 text-xs sm:text-sm font-medium tracking-wide whitespace-nowrap" aria-hidden="true">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-[#E76F51] flex-shrink-0"></i>
+                            <span class="shop-address-text"># ភូមិព្រែកកាត់ សង្កាត់តាក្ដុល ក្រុងតាខ្មៅ ខេត្តកណ្ដាល</span>
+                        </span>
+                        <span class="marquee-duplicate mx-6 flex items-center gap-2.5 text-xs sm:text-sm font-medium tracking-wide whitespace-nowrap" aria-hidden="true">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-[#E76F51] flex-shrink-0"></i>
+                            <span class="shop-address-text"># ភូមិព្រែកកាត់ សង្កាត់តាក្ដុល ក្រុងតាខ្មៅ ខេត្តកណ្ដាល</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Cart Button -->
+    <button id="cart-fab" type="button" onclick="openCart()" aria-label="Open Cart" class="fixed right-4 bottom-20 sm:bottom-24 z-[90] w-14 h-14 rounded-full bg-[#E76F51] hover:bg-[#d9603f] text-white shadow-2xl flex items-center justify-center transition-transform active:scale-90 hover:scale-105">
+        <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+        <span id="cart-badge" class="hidden absolute -top-1 -right-1 min-w-[22px] h-[22px] px-1 rounded-full bg-[#354F52] text-white text-xs font-bold flex items-center justify-center border-2 border-white"></span>
+    </button>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[100] flex items-end md:items-center justify-center p-0 md:p-6">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-md transition-opacity" onclick="closeModal('product-modal')"></div>
+        <div class="modal-panel bg-white text-[#4A4E4D] w-full md:max-w-5xl max-h-[92dvh] md:max-h-[88vh] md:rounded-[2.5rem] rounded-t-[2rem] shadow-2xl overflow-hidden relative z-10 flex flex-col md:flex-row dark:bg-[#2D3A37] dark:text-[#EAE8E2]">
+            <div id="modal-content" class="flex flex-col md:flex-row w-full max-h-[92dvh] md:max-h-[88vh] overflow-y-auto md:overflow-hidden"></div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Photo Album Lightbox -->
+    <div id="image-lightbox" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[160] bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4">
+        <div class="w-full max-w-4xl flex items-center justify-between mb-3 px-1">
+            <span id="lightbox-counter" class="text-white/80 text-sm font-bold tracking-wider"></span>
+            <button type="button" aria-label="Close Lightbox" onclick="closeLightbox()" class="bg-white/15 hover:bg-white/30 text-white p-2.5 rounded-full transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <!-- Touch swipe scoped strictly to image area, not thumbnails -->
+        <div class="relative w-full max-w-4xl flex-1 flex items-center justify-center min-h-0" ontouchstart="handleAlbumTouchStart(event)" ontouchend="handleAlbumTouchEnd(event)">
+            <button id="lightbox-prev" type="button" aria-label="Previous Photo" onclick="prevAlbumImage()" class="hidden absolute left-2 sm:left-4 z-10 bg-black/50 hover:bg-black/75 text-white p-3 rounded-full backdrop-blur-md transition-colors">
+                <i data-lucide="chevron-left" class="w-6 h-6"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[74dvh] object-contain rounded-2xl shadow-2xl select-none">
+            <button id="lightbox-next" type="button" aria-label="Next Photo" onclick="nextAlbumImage()" class="hidden absolute right-2 sm:right-4 z-10 bg-black/50 hover:bg-black/75 text-white p-3 rounded-full backdrop-blur-md transition-colors">
+                <i data-lucide="chevron-right" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <div id="lightbox-thumbs" class="flex items-center gap-2 mt-4 overflow-x-auto max-w-full pb-1 px-2"></div>
+    </div>
+
+    <!-- Promo Modal -->
+    <div id="promo-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/45 backdrop-blur-sm" onclick="closeModal('promo-modal')"></div>
+        <div class="modal-panel bg-white rounded-3xl p-5 sm:p-8 max-w-md w-full max-h-[90dvh] overflow-y-auto relative z-10 shadow-2xl dark:bg-[#2D3A37] dark:text-white">
+            <button type="button" aria-label="Close Promotion" onclick="closeModal('promo-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 dark:hover:text-white p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-green-100 dark:bg-[#52796F]/25 text-green-600 dark:text-[#84A98C] rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="gift" class="w-8 h-8"></i>
+                </div>
+                <h3 id="promo-modal-title" class="text-2xl font-bold text-green-800 dark:text-[#84A98C]">ប្រូម៉ូសិនពិសេស!</h3>
+                <p id="promo-modal-offer" class="text-green-600 font-bold text-lg mt-1 dark:text-[#84A98C]">ទិញ ៥០ ថែម ១</p>
+            </div>
+            <div class="space-y-4 text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                <p id="promo-desc" class="text-center font-medium">✨ ការផ្តល់ជូនពិសេសសម្រាប់អតិថិជនដែលទិញដើមឈើចាប់ពី ៥០ ដើមឡើងទៅ!</p>
+                <div class="bg-green-50 p-4 rounded-xl border border-green-100 dark:bg-[#1C2321] dark:border-[#3E4E4A]">
+                    <h4 id="promo-cond-title" class="font-bold text-green-800 dark:text-[#84A98C] mb-2">លក្ខខណ្ឌងាយៗ៖</h4>
+                    <ul class="list-disc list-inside space-y-1.5">
+                        <li id="cond-1">សម្រាប់ការទិញទូទាត់ក្នុងវិក្កយបត្រ (បុង) តែមួយ</li>
+                        <li id="cond-2">ប្រូម៉ូសិននេះអនុវត្តចំពោះគ្រប់ប្រភេទដើមឈើ និងផ្កាទាំងអស់!</li>
+                        <li id="cond-3">ចំពោះការថែមជូន គឺយើងនឹងគិតយកដើមណាដែលមានតម្លៃធូរថ្លៃជាងគេក្នុងវិក្កយបត្រ (គណនាដោយស្វ័យប្រវត្តិក្នុងកន្ត្រក)។</li>
+                    </ul>
+                </div>
+            </div>
+            <button type="button" id="btn-close-promo" onclick="closeModal('promo-modal')" class="w-full mt-6 bg-[#52796F] hover:bg-[#354F52] text-white py-3.5 rounded-xl font-bold shadow-lg transition-colors">បិទ</button>
+        </div>
+    </div>
+
+    <!-- Custom Plant Request Modal -->
+    <div id="request-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[110] flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeModal('request-modal')"></div>
+        <div class="modal-panel bg-white dark:bg-[#2D3A37] dark:text-white rounded-t-[2rem] sm:rounded-[2rem] p-6 sm:p-8 max-w-md w-full max-h-[90dvh] overflow-y-auto relative z-10 shadow-2xl">
+            <button type="button" aria-label="Close Request Modal" onclick="closeModal('request-modal')" class="absolute top-5 right-5 text-gray-400 hover:text-gray-600 dark:hover:text-white p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 bg-[#52796F]/15 dark:bg-[#84A98C]/20 text-[#52796F] dark:text-[#84A98C] rounded-2xl flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="sprout" class="w-7 h-7"></i>
+                </div>
+                <h3 id="req-modal-title" class="text-xl sm:text-2xl font-bold text-[#2D4F1E] dark:text-[#84A98C]">ស្នើសុំស្វែងរករុក្ខជាតិ</h3>
+                <p id="req-modal-sub" class="text-xs sm:text-sm text-gray-500 dark:text-gray-300 mt-1.5 leading-relaxed">បំពេញព័ត៌មានខាងក្រោម ហើយពួកយើងនឹងពិនិត្យ និងឆ្លើយតបវិញតាម Telegram។</p>
+            </div>
+
+            <form id="plant-request-form" onsubmit="submitPlantRequest(event)" class="space-y-4 text-left">
+                <!-- Honeypot field against spam bots -->
+                <input type="text" id="req-hp" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+
+                <div>
+                    <label for="req-plant-name" id="req-label-name" class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-300 mb-1.5">ឈ្មោះរុក្ខជាតិ ឬ ផ្កា *</label>
+                    <input id="req-plant-name" type="text" required placeholder="ឧ. ដើមទុរេន, ផ្កាអ័រគីដេ..." class="w-full px-4 py-3 rounded-xl bg-[#F2F0EB] dark:bg-[#1C2321] border border-[#E0DCD3] dark:border-[#3E4E4A] focus:border-[#52796F] dark:focus:border-[#84A98C] outline-none text-sm sm:text-base transition-colors">
+                </div>
+
+                <div>
+                    <label for="req-plant-qty" id="req-label-qty" class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-300 mb-1.5">ទំហំ ឬ ចំនួន (ស្រេចចិត្ត)</label>
+                    <input id="req-plant-qty" type="text" inputmode="text" placeholder="ឧ. ដើមធំ ២ ដើម" class="w-full px-4 py-3 rounded-xl bg-[#F2F0EB] dark:bg-[#1C2321] border border-[#E0DCD3] dark:border-[#3E4E4A] focus:border-[#52796F] dark:focus:border-[#84A98C] outline-none text-sm sm:text-base transition-colors">
+                </div>
+
+                <div>
+                    <label for="req-plant-notes" id="req-label-notes" class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-300 mb-1.5">ព័ត៌មានបន្ថែម (ស្រេចចិត្ត)</label>
+                    <textarea id="req-plant-notes" rows="2" placeholder="ឧ. ទីតាំងដឹកជញ្ជូន ឬលក្ខណៈពិសេស..." class="w-full px-4 py-3 rounded-xl bg-[#F2F0EB] dark:bg-[#1C2321] border border-[#E0DCD3] dark:border-[#3E4E4A] focus:border-[#52796F] dark:focus:border-[#84A98C] outline-none text-sm sm:text-base resize-none transition-colors"></textarea>
+                </div>
+
+                <div class="pt-2 flex flex-col gap-2.5">
+                    <button type="submit" class="w-full bg-[#0088CC] hover:bg-[#0077B5] text-white py-3.5 px-5 rounded-xl font-bold text-base shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                        <span id="req-submit-btn">ផ្ញើសំណើតាម Telegram</span>
+                    </button>
+                    <a id="req-call-link" href="tel:+85517912024" class="w-full bg-[#52796F]/10 hover:bg-[#52796F]/20 dark:bg-white/10 dark:hover:bg-white/15 text-[#354F52] dark:text-[#EAE8E2] py-3 px-5 rounded-xl font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        <span id="req-call-btn">ឬ ទូរស័ព្ទសាកសួរផ្ទាល់ (017 912 024)</span>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order History Modal -->
+    <div id="orders-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[115] flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeModal('orders-modal')"></div>
+        <div class="modal-panel bg-white dark:bg-[#2D3A37] dark:text-white rounded-t-[2rem] sm:rounded-[2rem] w-full max-w-md max-h-[88dvh] flex flex-col relative z-10 shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between p-5 border-b border-gray-100 dark:border-[#3E4E4A]">
+                <h3 class="text-xl font-bold text-[#2D4F1E] dark:text-[#84A98C] flex items-center gap-2">
+                    <i data-lucide="receipt" class="w-5 h-5"></i>
+                    <span id="orders-modal-title">ប្រវត្តិការបញ្ជាទិញ</span>
+                </h3>
+                <button type="button" aria-label="Close Order History" onclick="closeModal('orders-modal')" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="orders-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- About Developer Modal -->
+    <div id="profile-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/45 backdrop-blur-sm" onclick="closeModal('profile-modal')"></div>
+        <div class="modal-panel bg-white rounded-[2rem] w-full max-w-lg relative z-10 shadow-2xl overflow-hidden dark:bg-[#2D3A37] dark:text-white flex flex-col max-h-[90dvh]">
+            <div class="overflow-y-auto flex-1">
+                <div class="h-28 bg-gradient-to-r from-[#1C2321] to-[#52796F] relative">
+                    <button type="button" aria-label="Close Developer Info" onclick="closeModal('profile-modal')" class="absolute top-4 right-4 bg-black/25 hover:bg-black/45 text-white p-2 rounded-full backdrop-blur-sm transition-colors z-20">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="px-5 sm:px-8 pb-8">
+                    <div class="-mt-14 mb-6 text-center relative z-10">
+                        <div class="w-28 h-28 mx-auto rounded-full border-[5px] border-white dark:border-[#2D3A37] shadow-xl overflow-hidden bg-white mb-3">
+                            <img src="koyches.png" onerror="this.onerror=null;this.src='https://placehold.co/200x200/52796F/FFFFFF?text=CS'" class="w-full h-full object-cover" alt="Chhon Sovandara">
+                        </div>
+                        <p class="text-[11px] font-bold uppercase tracking-widest text-[#E76F51]">Website Developer</p>
+                        <h3 class="text-2xl font-bold text-gray-800 dark:text-white mt-0.5">CHHON SOVANDARA</h3>
+                        <div class="flex items-center justify-center gap-1.5 text-[#52796F] dark:text-[#84A98C] text-sm font-medium mt-1">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i> Phnom Penh, Cambodia
+                        </div>
+                    </div>
+
+                    <div class="space-y-5 text-left">
+                        <div>
+                            <h4 class="text-base font-bold border-b border-gray-100 dark:border-gray-700 pb-2 mb-2.5 text-[#E76F51]">About</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                                A diligent and forward-thinking freshman at the Institute of Technology of Cambodia (ITC), studying in the Department of Foundation Year. Passionate about technology, science, and building useful digital experiences for local businesses.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h4 class="text-base font-bold border-b border-gray-100 dark:border-gray-700 pb-2 mb-2.5 text-[#E76F51]">Education</h4>
+                            <div class="space-y-2.5">
+                                <div class="bg-gray-50 dark:bg-[#1C2321] p-3.5 rounded-xl">
+                                    <h5 class="font-bold text-sm text-gray-800 dark:text-white">Department of Foundation Year</h5>
+                                    <p class="text-xs text-[#52796F] dark:text-[#84A98C] font-semibold">Institute of Technology of Cambodia (ITC)</p>
+                                </div>
+                                <div class="bg-gray-50 dark:bg-[#1C2321] p-3.5 rounded-xl">
+                                    <h5 class="font-bold text-sm text-gray-800 dark:text-white">High School Diploma</h5>
+                                    <p class="text-xs text-[#52796F] dark:text-[#84A98C] font-semibold">Beltei International School</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="text-base font-bold border-b border-gray-100 dark:border-gray-700 pb-2 mb-2.5 text-[#E76F51]">Skills</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-gray-100 dark:bg-[#1C2321] rounded-full text-xs font-bold text-gray-600 dark:text-gray-300">Web Development</span>
+                                    <span class="px-3 py-1 bg-gray-100 dark:bg-[#1C2321] rounded-full text-xs font-bold text-gray-600 dark:text-gray-300">Research</span>
+                                    <span class="px-3 py-1 bg-gray-100 dark:bg-[#1C2321] rounded-full text-xs font-bold text-gray-600 dark:text-gray-300">Team Projects</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-bold border-b border-gray-100 dark:border-gray-700 pb-2 mb-2.5 text-[#E76F51]">Goals</h4>
+                                <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed italic">
+                                    "To specialize in Computer Science at ITC and contribute to Cambodia's digital development."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-7 pt-5 border-t border-gray-100 dark:border-gray-700 flex justify-center">
+                        <button type="button" onclick="closeModal('profile-modal')" class="px-8 py-3 rounded-xl bg-gray-900 text-white font-bold hover:bg-gray-800 transition-colors shadow-lg active:scale-95 dark:bg-[#52796F] dark:hover:bg-[#354F52]">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[120] flex justify-end">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeModal('cart-drawer')"></div>
+        <div class="drawer-panel relative z-10 w-full max-w-md h-full bg-white dark:bg-[#2D3A37] dark:text-white shadow-2xl flex flex-col">
+            <div class="flex items-center justify-between p-5 border-b border-gray-100 dark:border-[#3E4E4A]">
+                <h3 class="text-xl font-bold text-[#2D4F1E] dark:text-[#84A98C] flex items-center gap-2">
+                    <i data-lucide="shopping-cart" class="w-5 h-5"></i><span id="cart-title">កន្ត្រក</span>
+                </h3>
+                <button type="button" aria-label="Close Cart" onclick="closeModal('cart-drawer')" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
+            <div id="cart-footer" class="p-5 border-t border-gray-100 dark:border-[#3E4E4A] space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- KHQR Payment Modal (with backdrop close + top close button) -->
+    <div id="khqr-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[130] flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="cancelPayment()"></div>
+        <div class="modal-panel relative z-10 bg-white dark:bg-[#2D3A37] dark:text-white w-full max-w-sm rounded-t-[2rem] sm:rounded-[2rem] shadow-2xl overflow-hidden max-h-[95dvh] overflow-y-auto">
+            <div class="bg-[#E1232E] text-white py-4 px-5 flex items-center justify-between">
+                <span class="w-8"></span>
+                <span class="font-extrabold tracking-widest text-xl">KHQR</span>
+                <button type="button" aria-label="Close KHQR" onclick="cancelPayment()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="khqr-body" class="p-6 text-center"></div>
+        </div>
+    </div>
+
+    <!-- Receipt Modal (with backdrop close + print support) -->
+    <div id="receipt-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[140] flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm no-print" onclick="closeModal('receipt-modal')"></div>
+        <div class="modal-panel relative z-10 bg-white dark:bg-[#2D3A37] dark:text-white w-full max-w-sm rounded-t-[2rem] sm:rounded-[2rem] shadow-2xl max-h-[95dvh] overflow-y-auto">
+            <button type="button" aria-label="Close Receipt" onclick="closeModal('receipt-modal')" class="no-print absolute top-4 right-4 p-2 rounded-full text-gray-400 hover:text-gray-600 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="receipt-body" class="p-6"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-b from-[#2D3A37] to-[#1C2321] text-white pt-16 sm:pt-20 pb-32 rounded-t-[2rem] sm:rounded-t-[3rem] mt-14 sm:mt-20 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 md:gap-16 relative z-10">
+            <div class="space-y-8">
+                <div class="p-6 sm:p-9 rounded-[2rem] border-l-4 border-[#E76F51] relative overflow-hidden bg-white/10 backdrop-blur-md border border-white/15 shadow-lg">
+                    <h2 id="footer-thank" class="text-2xl sm:text-3xl font-bold mb-4 tracking-wide text-[#E76F51]">សូមអរគុណ</h2>
+                    <p id="footer-msg" class="text-white/85 text-base sm:text-lg leading-relaxed font-light italic">"ពួកយើងមានកិត្តិយសណាស់ដែលលោកអ្នកបានជ្រើសរើស ចម្ការតាណូ។ រាល់ការជាវរបស់លោកអ្នក គឺជាកម្លាំងចិត្តដ៏ធំធេងសម្រាប់ពួកយើង។"</p>
+                </div>
+                <div class="rounded-[2rem] overflow-hidden border-4 border-white/10 shadow-2xl h-64 md:h-72 relative">
+                    <iframe width="100%" height="100%" frameborder="0" style="border:0" src="https://maps.google.com/maps?q=11.468869,104.928570&z=15&t=k&output=embed" allowfullscreen loading="lazy" title="Tano Garden Farm Location"></iframe>
+                </div>
+            </div>
+
+            <div class="flex flex-col justify-center space-y-6">
+                <h3 id="footer-contact" class="text-2xl sm:text-3xl font-bold border-b border-white/20 pb-4 inline-block w-max max-w-full">ទំនាក់ទំនងយើងខ្ញុំ</h3>
+
+                <a id="footer-telegram-link" href="https://t.me/koyches_real" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between bg-[#0088CC] hover:bg-[#0077B5] text-white p-5 rounded-2xl transition-all hover:scale-[1.01] shadow-xl">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-white/20 p-3 rounded-full"><i data-lucide="send" class="w-6 h-6"></i></div>
+                        <div>
+                            <p id="chat-telegram-label" class="text-xs text-blue-100 font-medium uppercase tracking-wider">Chat on Telegram</p>
+                            <p id="footer-telegram-handle" class="text-lg sm:text-xl font-bold tracking-tight">@koyches_real</p>
+                        </div>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-6 h-6 opacity-75 group-hover:opacity-100 transition-opacity"></i>
+                </a>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <a id="footer-facebook-link" href="https://www.facebook.com/share/14RfofRvpqR/" target="_blank" rel="noopener noreferrer" class="bg-white/5 hover:bg-white/10 p-4 sm:p-5 rounded-2xl flex items-center justify-center gap-2.5 transition-colors border border-white/10">
+                        <i data-lucide="facebook" class="w-5 h-5"></i> <span id="facebook-label" class="font-bold text-sm sm:text-base">Facebook</span>
+                    </a>
+                    <a id="footer-phone-link" href="tel:+85517912024" class="bg-white/5 hover:bg-white/10 p-4 sm:p-5 rounded-2xl flex items-center justify-center gap-2.5 transition-colors border border-white/10">
+                        <i data-lucide="phone" class="w-5 h-5 text-[#84A98C]"></i> <span id="footer-phone-text" class="font-bold text-sm sm:text-base">017 912 024</span>
+                    </a>
+                </div>
+
+                <!-- Subtle Footer Link to Developer Profile -->
+                <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-[#84A98C]">
+                    <span>© 2026 TANO Garden. All Rights Reserved.</span>
+                    <button type="button" onclick="openModal('profile-modal')" class="inline-flex items-center gap-1.5 text-white/70 hover:text-white underline underline-offset-4 transition-colors">
+                        <i data-lucide="code-2" class="w-4 h-4"></i>
+                        <span id="about-dev-label">About Developer</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // ============================================================
+        // 1. CENTRALIZED SHOP & PAYMENT CONFIGURATION
+        // ============================================================
+        const CONFIG = {
+            shopNameKh: 'ចម្ការតាណូ',
+            shopNameEn: 'Tano Garden',
+            phoneDisplay: '017 912 024',
+            phoneHref: 'tel:+85517912024',
+            telegramUsername: 'koyches_real',
+            facebookUrl: 'https://www.facebook.com/share/14RfofRvpqR/',
+            addressKh: '# ភូមិព្រែកកាត់ សង្កាត់តាក្ដុល ក្រុងតាខ្មៅ ខេត្តកណ្ដាល',
+            addressEn: '# Prek Kat Village, Takdol, Ta Khmau, Kandal, Cambodia',
+            promoThreshold: 50, // Buy 50 Get 1 Free (applied automatically in cart)
+            khqr: {
+                bakongAccountId: 'your_name@aba', // <-- Replace with your real Bakong account ID
+                merchantName: 'Tano Garden',      // max 25 chars
+                merchantCity: 'Phnom Penh',       // max 15 chars
+                currency: 'USD',                  // 'USD' or 'KHR'
+                expireMinutes: 5,
+                // Set true only when you have a real backend endpoint returning {"paid": true|false}
+                useBackendCheck: false,
+                apiBase: 'https://api.tanogarden.com',
+                // Keep false in production so nobody can bypass payment!
+                demoConfirmButton: false
+            }
+        };
+
+        // Storage Keys (versioned for safe migrations)
+        const LS_CART    = 'tano_cart_v2';
+        const LS_PENDING = 'tano_pending_v2';
+        const LS_ORDERS  = 'tano_orders_v2';
+        const LS_LANG    = 'tano_lang_v1';
+        const LS_THEME   = 'tano_theme_v1';
+
+        // Fallback SVG when a local product photo is missing
+        const PLACEHOLDER_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><rect width='300' height='400' fill='#EAE8E2'/><text x='150' y='225' font-size='90' text-anchor='middle'>🌿</text></svg>"
+        );
+
+        // ============================================================
+        // 2. CLEAN, DEDUPLICATED PRODUCT CATALOG
+        // ============================================================
+        const PRODUCTS = [
+            {
+                id: 1,
+                category: 'plant',
+                featured: true,
+                inStock: true,
+                name: 'ស្វាយល្ហួត',
+                name_en: 'Lhout Mango',
+                price: 2.50,
+                description: 'ដើមស្វាយពូជល្អ ផ្លែផ្អែមឆ្ងាញ់ ងាយដាំ និងធន់នឹងអាកាសធាតុ។',
+                description_en: 'Healthy Lhout mango sapling with sweet fruit, hardy and easy to grow.',
+                image: 'images/mango.jpg',
+                images: ['images/mango.jpg', 'images/mango-2.jpg', 'images/mango-3.jpg']
+            },
+            {
+                id: 2,
+                category: 'plant',
+                inStock: true,
+                name: 'ស្វាយកែវចិន',
+                name_en: 'Keo Chin Mango',
+                price: 1.00,
+                description: 'ដើមស្វាយកែវចិន ងាយដាំ ផ្លែច្រើន សាច់ស្រួយឆ្ងាញ់។',
+                description_en: 'Easy-to-grow Keo Chin mango tree with crisp, abundant fruit.',
+                image: 'images/keo-chin-mango.jpg',
+                images: ['images/keo-chin-mango.jpg', 'images/mango.jpg']
+            },
+            {
+                id: 3,
+                category: 'plant',
+                inStock: true,
+                name: 'បំពេញរាជ្យ',
+                name_en: 'Santol',
+                price: 1.25,
+                description: 'ដើមបំពេញរាជ្យ ពូជល្អ ផ្លែធំ ផ្អែមឆ្ងាញ់។',
+                description_en: 'Quality Santol fruit tree with large, sweet-tangy fruit.',
+                image: 'images/santol.jpg'
+            },
+            {
+                id: 4,
+                category: 'plant',
+                featured: true,
+                inStock: true,
+                name: 'ម្កាក់តឿ',
+                name_en: 'Dwarf June Plum',
+                price: 1.25,
+                description: 'ដើមម្កាក់តឿ ឆាប់ផ្លែ អាចដាំក្នុងផើងតាមផ្ទះបាន។',
+                description_en: 'Dwarf June Plum, fast fruiting and ideal for pot planting.',
+                image: 'images/dwarf-june-plum.jpg'
+            },
+            {
+                id: 5,
+                category: 'plant',
+                inStock: true,
+                name: 'ម្កាក់ខ្មែរ',
+                name_en: 'Cambodian June Plum',
+                price: 0.50,
+                description: 'ដើមម្កាក់ខ្មែរ រឹងមាំ ងាយថែទាំ ផ្លែច្រើន។',
+                description_en: 'Native Cambodian June Plum, hardy and low maintenance.',
+                image: 'images/june-plum.jpg'
+            },
+            {
+                id: 6,
+                category: 'plant',
+                featured: true,
+                inStock: true,
+                name: 'ទទឹម',
+                name_en: 'Pomegranate',
+                sizes: [
+                    { label: 'ដើមតូច', label_en: 'Small', price: 0.50 },
+                    { label: 'ដើមធំ', label_en: 'Big', price: 1.00 }
+                ],
+                description: 'ដើមទទឹម ផ្លែក្រហមផ្អែម មានទាំងដើមតូច និងដើមធំ។',
+                description_en: 'Sweet red pomegranate tree, available in small and big sizes.',
+                image: 'images/pomegranate.jpg'
+            },
+            {
+                id: 7,
+                category: 'plant',
+                inStock: true,
+                name: 'ខ្នុរ',
+                name_en: 'Jackfruit',
+                price: 1.25,
+                description: 'ដើមខ្នុរ ពូជល្អ ផ្លែធំ សាច់ក្រាស់ ផ្អែមក្រអូប។',
+                description_en: 'Quality jackfruit sapling producing large, sweet, fragrant fruit.',
+                image: 'images/jackfruit.jpg'
+            },
+            {
+                id: 8,
+                category: 'plant',
+                inStock: true,
+                name: 'ក្រូចសើច',
+                name_en: 'Kaffir Lime',
+                price: 0.50,
+                description: 'ដើមក្រូចសើច ស្លឹកក្រអូប ល្អសម្រាប់ដាំតាមផ្ទះធ្វើម្ហូប។',
+                description_en: 'Fragrant Kaffir Lime tree, essential for Cambodian home cooking.',
+                image: 'images/kaffir-lime.jpg'
+            },
+            {
+                id: 9,
+                category: 'plant',
+                inStock: true,
+                name: 'ល្មុត',
+                name_en: 'Naseberry (Sapodilla)',
+                price: 0.50,
+                description: 'ដើមល្មុត ផ្លែផ្អែមឆ្ងាញ់ ងាយដាំ និងឆាប់ផ្លែ។',
+                description_en: 'Sweet sapodilla tree, easy to cultivate and fast growing.',
+                image: 'images/naseberry.jpg'
+            },
+            {
+                id: 10,
+                category: 'plant',
+                inStock: true,
+                name: 'សណ្ដាន់',
+                name_en: 'False Mangosteen',
+                price: 1.25,
+                description: 'ដើមសណ្ដាន់ ពូជខ្មែរ ស្លឹក និងផ្លែប្រើសម្រាប់ស្លម្ជូរបានយ៉ាងឆ្ងាញ់។',
+                description_en: 'Traditional Khmer sour fruit tree, prized for soups and home gardens.',
+                image: 'images/sandan.jpg'
+            },
+            {
+                id: 11,
+                category: 'plant',
+                inStock: true,
+                name: 'ត្របែក',
+                name_en: 'Guava',
+                price: 0.50,
+                description: 'ដើមត្របែក សាច់ស្រួយផ្អែម ងាយដាំ ផ្លែពេញមួយឆ្នាំ។',
+                description_en: 'Crisp, sweet guava sapling that fruits year-round.',
+                image: 'images/guava.jpg'
+            },
+            {
+                id: 12,
+                category: 'plant',
+                inStock: true,
+                name: 'កន្ទួត',
+                name_en: 'Star Gooseberry',
+                sizes: [
+                    { label: 'ដើមតូច', label_en: 'Small', price: 0.38 },
+                    { label: 'ដើមធំ', label_en: 'Big', price: 1.00 }
+                ],
+                description: 'ដើមកន្ទួត ផ្លែច្រើនជុំវិញមែក មានទាំងដើមតូច និងដើមធំ។',
+                description_en: 'Prolific Star Gooseberry fruit tree, available in small and big sizes.',
+                image: 'images/star-gooseberry.jpg'
+            },
+            {
+                id: 13,
+                category: 'plant',
+                featured: true,
+                inStock: true,
+                name: 'ដូងតាំង',
+                name_en: 'Areca Palm',
+                sizes: [
+                    { label: 'ដើមតូច', label_en: 'Small', price: 0.25 },
+                    { label: 'ដើមធំ', label_en: 'Big', price: 1.50 }
+                ],
+                description: 'ដើមដូងតាំង សម្រាប់លម្អផ្ទះ ការិយាល័យ ឬសួនច្បារ។',
+                description_en: 'Ornamental Areca Palm for brightening homes, offices, and gardens.',
+                image: 'images/areca-palm.jpg'
+            },
+            {
+                id: 14,
+                category: 'flower',
+                featured: true,
+                inStock: true,
+                name: 'ផ្កាក្រឡាហូល',
+                name_en: 'Coleus',
+                price: 1.00,
+                description: 'ផ្កាក្រឡាហូល ស្លឹកពណ៌ស្រស់ស្អាត ងាយថែទាំ និងលម្អសួនបានល្អ។',
+                description_en: 'Vibrant Coleus with colorful foliage, easy to care for in pots or beds.',
+                image: 'images/coleus.jpg'
+            },
+            {
+                id: 15,
+                category: 'flower',
+                inStock: true,
+                name: 'រាំងសាប',
+                name_en: 'Fragrant White Ixora',
+                price: 1.00,
+                description: 'ផ្ការាំងសាប ផ្កាពណ៌ស ក្លិនក្រអូបស្រាល ធន់នឹងកម្ដៅថ្ងៃ។',
+                description_en: 'Fragrant White Ixora with delicate white blossoms, sun-tolerant.',
+                image: 'images/white-ixora.jpg'
+            },
+            {
+                id: 16,
+                category: 'flower',
+                featured: true,
+                inStock: true,
+                name: 'ផ្កាម្លិះ',
+                name_en: 'Jasmine',
+                price: 1.50,
+                description: 'ផ្កាម្លិះពូជល្អ ផ្កាសក្បុស ក្លិនក្រអូបឈ្ងុយឆ្ងប់។',
+                description_en: 'Sweet-smelling jasmine plant with pure white fragrant blooms.',
+                image: 'images/jasmine.jpg'
+            },
+            {
+                id: 17,
+                category: 'flower',
+                inStock: true,
+                name: 'ផ្កាកុលាប',
+                name_en: 'Garden Rose',
+                price: 1.50,
+                description: 'ផ្កាកុលាបពណ៌ស្រស់ស្អាត ដាំផ្ទាល់ពីចម្ការ រឹងមាំ ឆាប់ចេញផ្កា។',
+                description_en: 'Farm-grown garden rose with vibrant petals and strong stems.',
+                image: 'images/rose.jpg',
+                images: ['images/rose.jpg', 'images/rose-2.jpg']
+            }
+        ];
+
+        // ============================================================
+        // 3. BILINGUAL TRANSLATIONS (KHMER & ENGLISH)
+        // ============================================================
+        const TRANSLATIONS = {
+            kh: {
+                title: CONFIG.shopNameKh,
+                langSwitch: 'EN',
+                searchPlaceholder: 'ស្វែងរក រុក្ខជាតិ ឬ ផ្កា...',
+                heroTitle: 'នាំយកធម្មជាតិ ចូលក្នុងគេហដ្ឋានរបស់អ្នក',
+                heroSubtitle: 'ផ្តល់ជូននូវរុក្ខជាតិ និងផ្កាស្រស់ៗពីចម្ការផ្ទាល់ ជាមួយនឹងតម្លៃសមរម្យ និងសេវាកម្មដឹកជញ្ជូនរហ័សទាន់ចិត្ត។',
+                promoTitle: 'ទិញ ៥០ ថែម ១',
+                promoSubtitle: 'ការផ្តល់ជូនពិសេស',
+                plants: 'រុក្ខជាតិ',
+                flowers: 'ផ្កា',
+                featured: 'ពេញនិយម',
+                outOfStock: 'អស់ស្តុក',
+                noData: 'មិនមានទិន្នន័យ...',
+                clickDetails: 'មើលលម្អិត',
+                priceLabel: 'តម្លៃ',
+                selectSize: 'ជ្រើសរើសទំហំ',
+                askTelegram: 'សាកសួរតាម Telegram',
+                callUs: 'ទូរស័ព្ទសាកសួរ',
+                thankYou: 'សូមអរគុណ',
+                thankYouMessage: 'ពួកយើងមានកិត្តិយសណាស់ដែលលោកអ្នកបានជ្រើសរើស ចម្ការតាណូ។ រាល់ការជាវរបស់លោកអ្នក គឺជាកម្លាំងចិត្តដ៏ធំធេងសម្រាប់ពួកយើង។',
+                contactUs: 'ទំនាក់ទំនងយើងខ្ញុំ',
+                aboutDev: 'អំពីអ្នកបង្កើតគេហទំព័រ',
+                faqTitle: 'សំណួរដែលសួរញឹកញាប់ (FAQ)',
+                faq1Q: 'តើមានសេវាដឹកជញ្ជូនដែរឬទេ?',
+                faq1A: 'បាទ/ចាស! យើងមានសេវាដឹកជញ្ជូន ២៥ ខេត្តក្រុង។ តម្លៃដឹកអាស្រ័យលើទីតាំងជាក់ស្តែង។',
+                faq2Q: 'តើរុក្ខជាតិងាប់អាចប្តូរបានទេ?',
+                faq2A: 'យើងធានារុក្ខជាតិក្នុងរយៈពេល ៣ ថ្ងៃបន្ទាប់ពីទទួលបាន។ ប្រសិនបើមានបញ្ហា សូមថតរូបមកកាន់យើងខ្ញុំ។',
+                sortLabel: 'តម្រៀបតាម:',
+                sortDefault: 'លំនាំដើម',
+                sortAsc: 'តម្លៃ ទាប-ខ្ពស់',
+                sortDesc: 'តម្លៃ ខ្ពស់-ទាប',
+                promoModalTitle: 'ប្រូម៉ូសិនពិសេស!',
+                promoModalOffer: 'ទិញ ៥០ ថែម ១',
+                promoDesc: '✨ ការផ្តល់ជូនពិសេសសម្រាប់អតិថិជនដែលទិញដើមឈើចាប់ពី ៥០ ដើមឡើងទៅ!',
+                promoCondTitle: 'លក្ខខណ្ឌងាយៗ៖',
+                cond1: 'សម្រាប់ការទិញទូទាត់ក្នុងវិក្កយបត្រ (បុង) តែមួយ',
+                cond2: 'ប្រូម៉ូសិននេះអនុវត្តចំពោះគ្រប់ប្រភេទដើមឈើ និងផ្កាទាំងអស់!',
+                cond3: 'ចំពោះការថែមជូន គឺយើងនឹងគិតយកដើមណាដែលមានតម្លៃធូរថ្លៃជាងគេក្នុងវិក្កយបត្រ (គណនាដោយស្វ័យប្រវត្តិក្នុងកន្ត្រក)។',
+                btnClose: 'បិទ',
+                chatTelegramLabel: 'Chat on Telegram',
+                facebookLabel: 'Facebook',
+                linkCopied: 'បានចម្លងតំណ!',
+                reqBannerBadge: 'សេវាកម្មស្វែងរករុក្ខជាតិតាមតម្រូវការ',
+                reqBannerTitle: 'រកមិនឃើញរុក្ខជាតិដែលអ្នកចង់បានមែនទេ?',
+                reqBannerDesc: 'ប្រាប់ពួកយើងពីឈ្មោះដើមឈើ ឬផ្កាដែលអ្នកត្រូវការ! យើងរីករាយជួយស្វែងរក និងកម្ម៉ង់ជូនអ្នកតាមលទ្ធភាព។',
+                reqBannerBtn: 'ស្នើសុំស្វែងរក',
+                reqEmptyCta: 'ស្នើសុំស្វែងរករុក្ខជាតិនេះ',
+                reqEmptyHint: 'យើងអាចជួយស្វែងរកឱ្យអ្នកបាន! ចុចប៊ូតុងខាងក្រោមដើម្បីផ្ញើសំណើ។',
+                reqModalTitle: 'ស្នើសុំស្វែងរករុក្ខជាតិ',
+                reqModalSub: 'បំពេញព័ត៌មានខាងក្រោម ហើយពួកយើងនឹងពិនិត្យ និងឆ្លើយតបវិញតាម Telegram។',
+                reqLabelName: 'ឈ្មោះរុក្ខជាតិ ឬ ផ្កា *',
+                reqPlaceholderName: 'ឧ. ដើមទុរេន, ផ្កាអ័រគីដេ...',
+                reqLabelQty: 'ទំហំ ឬ ចំនួន (ស្រេចចិត្ត)',
+                reqPlaceholderQty: 'ឧ. ដើមធំ ២ ដើម',
+                reqLabelNotes: 'ព័ត៌មានបន្ថែម (ស្រេចចិត្ត)',
+                reqPlaceholderNotes: 'ឧ. ទីតាំងដឹកជញ្ជូន ឬលក្ខណៈពិសេស...',
+                reqSubmitBtn: 'ផ្ញើសំណើតាម Telegram',
+                reqCallBtn: `ឬ ទូរស័ព្ទសាកសួរផ្ទាល់ (${CONFIG.phoneDisplay})`,
+                reqSentToast: 'កំពុងបើក Telegram ដើម្បីផ្ញើសំណើ...',
+                // Cart, Promo, KHQR, Receipt & Orders
+                cart: 'កន្ត្រក',
+                cartEmpty: 'កន្ត្រករបស់អ្នកទទេ',
+                addToCart: 'ដាក់ចូលកន្ត្រក',
+                addedToCart: 'បានដាក់ចូលកន្ត្រក!',
+                removedFromCart: 'បានលុបចេញពីកន្ត្រក',
+                undo: 'ត្រឡប់វិញ',
+                subtotal: 'សរុបរង',
+                promoApplied: 'ប្រូម៉ូសិន (ទិញ ៥០ ថែម ១)',
+                deliveryNote: 'តម្លៃដឹកជញ្ជូនគិតតាមទីតាំងជាក់ស្តែង',
+                total: 'សរុបត្រូវបង់',
+                payKhqr: 'បង់ប្រាក់ជាមួយ KHQR',
+                orderTelegram: 'ផ្ញើការបញ្ជាទិញតាម Telegram',
+                custName: 'ឈ្មោះ (ស្រេចចិត្ត)',
+                custPhone: 'លេខទូរស័ព្ទ (ស្រេចចិត្ត)',
+                remove: 'លុប',
+                scanTitle: 'ស្កេន KHQR ដើម្បីបង់ប្រាក់',
+                scanSub: 'បើកកម្មវិធីធនាគារ (ABA, ACLEDA, Wing...) ហើយស្កេន',
+                amount: 'ចំនួនទឹកប្រាក់',
+                expiresIn: 'ផុតកំណត់ក្នុង',
+                qrExpired: 'QR ផុតកំណត់ហើយ',
+                regenerate: 'បង្កើត QR ថ្មី',
+                cancel: 'បោះបង់',
+                waiting: 'កំពុងរង់ចាំការទូទាត់...',
+                sendSlipTelegram: 'ផ្ញើវិក្កយបត្របង់ប្រាក់តាម Telegram',
+                demoPaid: 'ខ្ញុំបានបង់ហើយ (សាកល្បង)',
+                receipt: 'បង្កាន់ដៃ',
+                paidOk: 'ទូទាត់ជោគជ័យ!',
+                orderSubmitted: 'បានកត់ត្រាការបញ្ជាទិញ!',
+                orderNo: 'លេខបញ្ជាទិញ',
+                dateLabel: 'កាលបរិច្ឆេទ',
+                customer: 'អតិថិជន',
+                tel: 'ទូរស័ព្ទ',
+                method: 'វិធីទូទាត់',
+                printReceipt: 'បោះពុម្ព / រក្សាទុក PDF',
+                continueShopping: 'បន្តទិញទំនិញ',
+                goHome: 'ត្រឡប់ទៅទំព័រដើម',
+                receiptThanks: 'សូមអរគុណដែលបានទិញពីចម្ការតាណូ!',
+                noBakong: 'សូមកំណត់ Bakong Account ID ក្នុង CONFIG ជាមុនសិន។',
+                orderHistory: 'ប្រវត្តិការបញ្ជាទិញ',
+                noOrders: 'មិនទាន់មានប្រវត្តិការបញ្ជាទិញនៅឡើយទេ',
+                viewReceipt: 'មើលបង្កាន់ដៃ'
+            },
+            en: {
+                title: CONFIG.shopNameEn,
+                langSwitch: 'ខ្មែរ',
+                searchPlaceholder: 'Search plants or flowers...',
+                heroTitle: 'Bring Nature Into Your Home',
+                heroSubtitle: 'Providing fresh plants and flowers directly from the farm with reasonable prices and fast delivery service.',
+                promoTitle: 'Buy 50 Get 1 Free',
+                promoSubtitle: 'Special Offer',
+                plants: 'Plants',
+                flowers: 'Flowers',
+                featured: 'Popular',
+                outOfStock: 'Out of Stock',
+                noData: 'No items found...',
+                clickDetails: 'View details',
+                priceLabel: 'Price',
+                selectSize: 'Select Size',
+                askTelegram: 'Inquire on Telegram',
+                callUs: 'Call Us',
+                thankYou: 'Thank You',
+                thankYouMessage: 'We are honored that you chose Tano Garden. Your purchase is a great encouragement for us to maintain quality and service.',
+                contactUs: 'Contact Us',
+                aboutDev: 'About Developer',
+                faqTitle: 'Frequently Asked Questions (FAQ)',
+                faq1Q: 'Is there a delivery service?',
+                faq1A: 'Yes! We deliver across all 25 provinces/cities in Cambodia. Delivery fee depends on your location.',
+                faq2Q: 'Can dead plants be exchanged?',
+                faq2A: 'We guarantee plants within 3 days after receipt. If there is an issue, please send us a photo.',
+                sortLabel: 'Sort by:',
+                sortDefault: 'Default',
+                sortAsc: 'Price Low-High',
+                sortDesc: 'Price High-Low',
+                promoModalTitle: 'Special Promotion!',
+                promoModalOffer: 'Buy 50 Get 1 Free',
+                promoDesc: '✨ Special offer for customers who buy 50 or more trees in one order!',
+                promoCondTitle: 'Conditions:',
+                cond1: 'For single receipt purchase',
+                cond2: 'Applies to all types of trees and flowers',
+                cond3: 'Free item discount is based on the lowest-priced item in your cart (calculated automatically).',
+                btnClose: 'Close',
+                chatTelegramLabel: 'Chat on Telegram',
+                facebookLabel: 'Facebook',
+                linkCopied: 'Link copied!',
+                reqBannerBadge: 'Custom Plant Sourcing',
+                reqBannerTitle: "Can't find the plant you're looking for?",
+                reqBannerDesc: "Tell us which tree or flower you want! We'll gladly look for it and source it for you if available.",
+                reqBannerBtn: 'Request a Plant',
+                reqEmptyCta: 'Request This Plant',
+                reqEmptyHint: 'We can try to find it for you! Tap below to send us a quick request.',
+                reqModalTitle: 'Request a Plant or Flower',
+                reqModalSub: "Fill in the details below and we'll check availability and reply on Telegram.",
+                reqLabelName: 'Plant or Flower Name *',
+                reqPlaceholderName: 'e.g. Durian tree, Orchid...',
+                reqLabelQty: 'Preferred Size or Quantity (Optional)',
+                reqPlaceholderQty: 'e.g. 2 Big trees',
+                reqLabelNotes: 'Extra Notes (Optional)',
+                reqPlaceholderNotes: 'e.g. Delivery location or special request...',
+                reqSubmitBtn: 'Send Request on Telegram',
+                reqCallBtn: `Or Call Us Directly (${CONFIG.phoneDisplay})`,
+                reqSentToast: 'Opening Telegram to send your request...',
+                // Cart, Promo, KHQR, Receipt & Orders
+                cart: 'Cart',
+                cartEmpty: 'Your cart is empty',
+                addToCart: 'Add to Cart',
+                addedToCart: 'Added to cart!',
+                removedFromCart: 'Removed from cart',
+                undo: 'Undo',
+                subtotal: 'Subtotal',
+                promoApplied: 'Promo (Buy 50 Get 1 Free)',
+                deliveryNote: 'Delivery fee calculated based on location',
+                total: 'Total',
+                payKhqr: 'Pay with KHQR',
+                orderTelegram: 'Order via Telegram',
+                custName: 'Name (optional)',
+                custPhone: 'Phone (optional)',
+                remove: 'Remove',
+                scanTitle: 'Scan KHQR to Pay',
+                scanSub: 'Open your banking app (ABA, ACLEDA, Wing...) and scan',
+                amount: 'Amount',
+                expiresIn: 'Expires in',
+                qrExpired: 'QR expired',
+                regenerate: 'Generate New QR',
+                cancel: 'Cancel',
+                waiting: 'Waiting for payment...',
+                sendSlipTelegram: 'Send Payment Slip on Telegram',
+                demoPaid: 'I have paid (test)',
+                receipt: 'Receipt',
+                paidOk: 'Payment Successful!',
+                orderSubmitted: 'Order Recorded!',
+                orderNo: 'Order No.',
+                dateLabel: 'Date',
+                customer: 'Customer',
+                tel: 'Phone',
+                method: 'Payment',
+                printReceipt: 'Print / Save PDF',
+                continueShopping: 'Continue Shopping',
+                goHome: 'Go Home',
+                receiptThanks: 'Thank you for shopping at Tano Garden!',
+                noBakong: 'Please set your Bakong Account ID in CONFIG first.',
+                orderHistory: 'Order History',
+                noOrders: 'No past orders yet',
+                viewReceipt: 'View Receipt'
+            }
+        };
+
+        // ============================================================
+        // 4. APPLICATION STATE
+        // ============================================================
+        const PLANTS_DATA = PRODUCTS.filter(p => p.category === 'plant');
+        const FLOWERS_DATA = PRODUCTS.filter(p => p.category === 'flower');
+
+        let activeCategory = 'plant';
+        let searchQuery = '';
+        let selectedItem = null;
+        let selectedSizeIndex = 0;
+        let currentAlbum = [];
+        let currentAlbumIndex = 0;
+        let albumTouchStartX = 0;
+        let isDarkMode = false;
+        let language = 'kh';
+        let sortMode = null;
+        let toastTimer = null;
+        let lastRemovedCartItem = null;
+
+        let cart = []; // [{ id, sizeIdx, qty }]
+        let modalQty = 1;
+        let currentOrder = null;
+        let payTimer = null;
+        let pollTimer = null;
+
+        // ============================================================
+        // 5. UTILITY HELPERS
+        // ============================================================
+        function formatPrice(price) {
+            return `$${Number(price).toFixed(2)}`;
+        }
+
+        function escapeHtml(s) {
+            return String(s ?? '').replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        function itemName(item) {
+            return language === 'kh' ? item.name : (item.name_en || item.name);
+        }
+
+        function itemDesc(item) {
+            return language === 'kh' ? (item.description || '') : (item.description_en || item.description || '');
+        }
+
+        function getProductSizes(item) {
+            return Array.isArray(item.sizes) && item.sizes.length > 0 ? item.sizes : null;
+        }
+
+        function sizeLabel(size) {
+            return language === 'kh' ? size.label : (size.label_en || size.label);
+        }
+
+        function getProductMinPrice(item) {
+            const sizes = getProductSizes(item);
+            if (!sizes) return Number(item.price || 0);
+            return Math.min(...sizes.map(s => Number(s.price || 0)));
+        }
+
+        function getProductMaxPrice(item) {
+            const sizes = getProductSizes(item);
+            if (!sizes) return Number(item.price || 0);
+            return Math.max(...sizes.map(s => Number(s.price || 0)));
+        }
+
+        function formatProductPriceRange(item) {
+            const min = getProductMinPrice(item);
+            const max = getProductMaxPrice(item);
+            return min === max ? formatPrice(min) : `${formatPrice(min)} - ${formatPrice(max)}`;
+        }
+
+        function getProductSizeBadge(item) {
+            const sizes = getProductSizes(item);
+            if (!sizes) return '';
+            return sizes.map(s => sizeLabel(s)).join(' / ');
+        }
+
+        function getProductImages(item) {
+            const list = [];
+            if (Array.isArray(item.images)) {
+                item.images.forEach(src => { if (src && !list.includes(src)) list.push(src); });
+            }
+            if (item.image && !list.includes(item.image)) list.unshift(item.image);
+            const sizes = getProductSizes(item);
+            if (sizes) {
+                sizes.forEach(s => { if (s.image && !list.includes(s.image)) list.push(s.image); });
+            }
+            return list.length > 0 ? list : [PLACEHOLDER_IMG];
+        }
+
+        function findProduct(id) {
+            return PRODUCTS.find(p => p.id === id);
+        }
+
+        function setText(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.innerText = text;
+        }
+
+        function lsGet(key, fallback) {
+            try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+        }
+        function lsSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+        function lsDel(key) { try { localStorage.removeItem(key); } catch (e) {} }
+
+        function showToast(msg, actionText = '', actionFn = null) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastBtn = document.getElementById('toast-action');
+            if (!toast || !toastMsg) return;
+
+            toastMsg.innerText = msg;
+            if (actionText && typeof actionFn === 'function' && toastBtn) {
+                toastBtn.innerText = actionText;
+                toastBtn.classList.remove('hidden');
+                toastBtn.onclick = () => {
+                    actionFn();
+                    toast.classList.add('opacity-0', 'translate-y-2');
+                };
+            } else if (toastBtn) {
+                toastBtn.classList.add('hidden');
+                toastBtn.onclick = null;
+            }
+
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, actionText ? 4000 : 2500);
+        }
+
+        // Inject JSON-LD Structured Data for SEO
+        function injectJsonLd() {
+            const schema = {
+                "@context": "https://schema.org",
+                "@type": "ItemList",
+                "name": "Tano Garden Plants & Flowers",
+                "itemListElement": PRODUCTS.map((p, idx) => ({
+                    "@type": "ListItem",
+                    "position": idx + 1,
+                    "item": {
+                        "@type": "Product",
+                        "name": p.name_en || p.name,
+                        "description": p.description_en || p.description,
+                        "offers": {
+                            "@type": "Offer",
+                            "priceCurrency": "USD",
+                            "price": getProductMinPrice(p).toFixed(2),
+                            "availability": p.inStock === false
+                                ? "https://schema.org/OutOfStock"
+                                : "https://schema.org/InStock"
+                        }
+                    }
+                }))
+            };
+            const script = document.createElement('script');
+            script.type = 'application/ld+json';
+            script.textContent = JSON.stringify(schema);
+            document.head.appendChild(script);
+        }
+
+        // ============================================================
+        // 6. INITIALIZATION & GLOBAL EVENT LISTENERS
+        // ============================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                // Restore persisted language & theme
+                const savedLang = lsGet(LS_LANG, 'kh');
+                language = (savedLang === 'en' || savedLang === 'kh') ? savedLang : 'kh';
+
+                const savedTheme = lsGet(LS_THEME, null);
+                if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    isDarkMode = true;
+                    document.documentElement.classList.add('dark');
+                }
+                syncThemeIcon();
+
+                // Apply centralized contact links
+                applyContactConfig();
+                updateLanguageUI();
+                renderProducts();
+                initCart();
+                updateOrdersIndicator();
+                injectJsonLd();
+                lucide.createIcons();
+            } catch (err) {
+                console.error('Initialization error:', err);
+            }
+
+            // Scroll effects: parallax, sticky nav, and growing vine
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                const vinePath = document.getElementById('vine-path');
+                const catSticky = document.getElementById('category-sticky');
+                const footer = document.querySelector('footer');
+
+                if (!reducedMotion) {
+                    document.querySelectorAll('.parallax-blob').forEach(blob => {
+                        const speed = parseFloat(blob.getAttribute('data-speed') || '0');
+                        blob.style.transform = `translateY(${window.scrollY * speed}px)`;
+                    });
+                }
+
+                if (footer && catSticky) {
+                    const rect = footer.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 60) {
+                        catSticky.classList.add('opacity-0', '-translate-y-full', 'pointer-events-none');
+                    } else {
+                        catSticky.classList.remove('opacity-0', '-translate-y-full', 'pointer-events-none');
+                    }
+                }
+
+                if (window.scrollY > 20) {
+                    nav.classList.add('glass-nav', 'py-2', 'sm:py-3', 'shadow-sm', 'bg-[#FAF9F6]/90', 'dark:bg-[#1C2321]/90');
+                    nav.classList.remove('bg-transparent', 'py-4', 'sm:py-5');
+                } else {
+                    nav.classList.remove('glass-nav', 'py-2', 'sm:py-3', 'shadow-sm', 'bg-[#FAF9F6]/90', 'dark:bg-[#1C2321]/90');
+                    nav.classList.add('bg-transparent', 'py-4', 'sm:py-5');
+                }
+
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrollPercent = docHeight > 0 ? Math.min(Math.max(window.scrollY / docHeight, 0), 1) : 0;
+
+                if (vinePath) vinePath.style.strokeDashoffset = 1000 - (scrollPercent * 1000);
+                document.querySelectorAll('.leaf-group').forEach((leaf, idx) => {
+                    const threshold = 0.2 + (idx * 0.25);
+                    if (scrollPercent > threshold) {
+                        leaf.style.transform = leaf.style.transform.replace('scale(0)', 'scale(1)');
+                    } else {
+                        leaf.style.transform = leaf.style.transform.replace('scale(1)', 'scale(0)');
+                    }
+                });
+            }, { passive: true });
+
+            // Search inputs & live suggestions
+            const searchConfigs = [
+                { input: document.getElementById('desktop-search'), clear: document.getElementById('desktop-search-clear'), wrapper: 'desktop-suggestions' },
+                { input: document.getElementById('mobile-search'), clear: document.getElementById('mobile-search-clear'), wrapper: 'mobile-suggestions' }
+            ];
+
+            searchConfigs.forEach(cfg => {
+                if (!cfg.input) return;
+                cfg.input.addEventListener('input', (e) => {
+                    searchQuery = e.target.value;
+                    syncSearchInputs(searchQuery, cfg.input);
+                    toggleBottomDecor(searchQuery.trim().length > 0);
+                    renderProducts();
+                    showSuggestions(searchQuery, cfg.wrapper);
+                });
+                cfg.input.addEventListener('focus', () => {
+                    if (searchQuery.trim().length > 0) showSuggestions(searchQuery, cfg.wrapper);
+                });
+                cfg.input.addEventListener('keydown', (e) => {
+                    if (e.key !== 'Enter') return;
+                    e.preventDefault();
+                    document.getElementById(cfg.wrapper)?.classList.add('hidden');
+                    cfg.input.blur();
+                    document.getElementById('products')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+                });
+                if (cfg.clear) {
+                    cfg.clear.addEventListener('click', () => {
+                        searchQuery = '';
+                        syncSearchInputs('', null);
+                        toggleBottomDecor(false);
+                        document.getElementById(cfg.wrapper)?.classList.add('hidden');
+                        renderProducts();
+                    });
+                }
+            });
+
+            // Delegated click listener for search suggestions (prevents XSS / inline string issues)
+            ['desktop-suggestions', 'mobile-suggestions'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('click', (e) => {
+                    const prodBtn = e.target.closest('[data-suggest-id]');
+                    if (prodBtn) {
+                        el.classList.add('hidden');
+                        openProductModal(Number(prodBtn.dataset.suggestId));
+                        return;
+                    }
+                    const reqBtn = e.target.closest('[data-suggest-request]');
+                    if (reqBtn) {
+                        el.classList.add('hidden');
+                        openRequestModal(searchQuery);
+                    }
+                });
+            });
+
+            // Close suggestions when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('#desktop-suggestions, #mobile-suggestions, #desktop-search, #mobile-search')) {
+                    document.getElementById('desktop-suggestions')?.classList.add('hidden');
+                    document.getElementById('mobile-suggestions')?.classList.add('hidden');
+                }
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                const isOpen = (id) => !document.getElementById(id)?.classList.contains('hidden');
+                if (e.key === 'Escape') {
+                    if (isOpen('image-lightbox')) { closeLightbox(); return; }
+                    if (isOpen('khqr-modal')) { cancelPayment(); return; }
+                    ['product-modal', 'promo-modal', 'profile-modal', 'request-modal', 'cart-drawer', 'receipt-modal', 'orders-modal']
+                        .forEach(closeModal);
+                    return;
+                }
+                if (e.target.matches('input, textarea')) return;
+                if (isOpen('image-lightbox') || isOpen('product-modal')) {
+                    if (e.key === 'ArrowLeft') prevAlbumImage();
+                    if (e.key === 'ArrowRight') nextAlbumImage();
+                    return;
+                }
+                if (isOpen('cart-drawer') || isOpen('khqr-modal') || isOpen('receipt-modal') || isOpen('orders-modal')) return;
+                if (e.key === 'ArrowLeft') setCategory('plant');
+                if (e.key === 'ArrowRight') setCategory('flower');
+            });
+        });
+
+        function applyContactConfig() {
+            const tgUrl = `https://t.me/${CONFIG.telegramUsername}`;
+            const navPhone = document.getElementById('nav-phone-link');
+            if (navPhone) navPhone.href = CONFIG.phoneHref;
+            setText('nav-phone-text', CONFIG.phoneDisplay);
+
+            const reqCall = document.getElementById('req-call-link');
+            if (reqCall) reqCall.href = CONFIG.phoneHref;
+
+            const ftTg = document.getElementById('footer-telegram-link');
+            if (ftTg) ftTg.href = tgUrl;
+            setText('footer-telegram-handle', `@${CONFIG.telegramUsername}`);
+
+            const ftFb = document.getElementById('footer-facebook-link');
+            if (ftFb) ftFb.href = CONFIG.facebookUrl;
+
+            const ftPhone = document.getElementById('footer-phone-link');
+            if (ftPhone) ftPhone.href = CONFIG.phoneHref;
+            setText('footer-phone-text', CONFIG.phoneDisplay);
+        }
+
+        function syncSearchInputs(val, sourceEl) {
+            ['desktop-search', 'mobile-search'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el !== sourceEl) el.value = val;
+            });
+            const hasVal = val.length > 0;
+            document.getElementById('desktop-search-clear')?.classList.toggle('hidden', !hasVal);
+            document.getElementById('mobile-search-clear')?.classList.toggle('hidden', !hasVal);
+        }
+
+        function toggleBottomDecor(hide) {
+            const decor = document.getElementById('bottom-decor');
+            if (!decor) return;
+            decor.classList.toggle('opacity-0', hide);
+            decor.classList.toggle('pointer-events-none', hide);
+        }
+
+        function toggleFaq(btn) {
+            const expanded = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', String(!expanded));
+            const panel = btn.nextElementSibling;
+            if (panel) panel.classList.toggle('hidden', expanded);
+            const icon = btn.querySelector('.faq-chevron');
+            if (icon) icon.style.transform = expanded ? '' : 'rotate(180deg)';
+        }
+
+        // ============================================================
+        // 7. SEARCH, SORTING & PRODUCT GRID
+        // ============================================================
+        function matchesQuery(item, q) {
+            const s = q.trim().toLowerCase();
+            if (!s) return true;
+            return (item.name || '').toLowerCase().includes(s) ||
+                (item.name_en && item.name_en.toLowerCase().includes(s));
+        }
+
+        function showSuggestions(query, wrapperId) {
+            const wrapper = document.getElementById(wrapperId);
+            if (!wrapper) return;
+            if (!query.trim()) {
+                wrapper.innerHTML = '';
+                wrapper.classList.add('hidden');
+                return;
+            }
+
+            const matches = PRODUCTS.filter(item => matchesQuery(item, query)).slice(0, 5);
+            const t = TRANSLATIONS[language];
+
+            if (matches.length === 0) {
+                wrapper.innerHTML = `
+                    <div class="p-4 text-center">
+                        <div class="text-sm text-gray-500 dark:text-gray-400 mb-2.5">${t.noData}</div>
+                        <button type="button" data-suggest-request="true" class="w-full py-2.5 px-3 rounded-xl bg-[#52796F] hover:bg-[#354F52] text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                            <i data-lucide="sprout" class="w-3.5 h-3.5"></i>
+                            ${t.reqEmptyCta}
+                        </button>
+                    </div>`;
+                lucide.createIcons();
+            } else {
+                wrapper.innerHTML = matches.map(item => `
+                    <button type="button" data-suggest-id="${Number(item.id)}" class="w-full text-left p-3 hover:bg-gray-50 dark:hover:bg-[#3E4E4A] cursor-pointer flex items-center gap-3.5 border-b border-gray-100 dark:border-gray-700 last:border-0 transition-colors">
+                        <img onerror="this.onerror=null;this.src=PLACEHOLDER_IMG" src="${escapeHtml(getProductImages(item)[0])}" alt="" class="w-11 h-11 rounded-lg object-cover flex-shrink-0">
+                        <div class="min-w-0">
+                            <div class="text-sm font-bold text-[#2D4F1E] dark:text-[#EAE8E2] truncate">${escapeHtml(itemName(item))}</div>
+                            <div class="text-xs text-[#E76F51] font-bold mt-0.5">${formatProductPriceRange(item)}</div>
+                        </div>
+                    </button>
+                `).join('');
+            }
+            wrapper.classList.remove('hidden');
+        }
+
+        function focusSearch() {
+            const el = document.getElementById('mobile-search');
+            if (!el) return;
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => el.focus({ preventScroll: true }), 250);
+        }
+
+        // Consistent metric (getProductMinPrice) for both ascending & descending sort
+        function getSortedData() {
+            const base = searchQuery.trim()
+                ? [...PRODUCTS] // When searching, search across both plants & flowers
+                : [...(activeCategory === 'plant' ? PLANTS_DATA : FLOWERS_DATA)];
+
+            if (sortMode === 'price-asc') base.sort((a, b) => getProductMinPrice(a) - getProductMinPrice(b));
+            if (sortMode === 'price-desc') base.sort((a, b) => getProductMinPrice(b) - getProductMinPrice(a));
+            return base;
+        }
+
+        function sortProducts(criteria) {
+            sortMode = criteria;
+            updateSortButtons();
+            renderProducts();
+        }
+
+        function updateSortButtons() {
+            const map = {
+                'sort-default': sortMode === null,
+                'sort-asc': sortMode === 'price-asc',
+                'sort-desc': sortMode === 'price-desc'
+            };
+            Object.entries(map).forEach(([id, active]) => {
+                const btn = document.getElementById(id);
+                if (!btn) return;
+                if (active) {
+                    btn.className = 'px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors whitespace-nowrap bg-[#52796F] text-white border-[#52796F]';
+                } else {
+                    btn.className = 'px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-[#2D3A37] border border-gray-200 dark:border-[#3E4E4A] hover:border-[#52796F] transition-colors whitespace-nowrap';
+                }
+            });
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            const btnPlant = document.getElementById('btn-plant');
+            const btnFlower = document.getElementById('btn-flower');
+
+            if (cat === 'plant') {
+                btnPlant.setAttribute('aria-selected', 'true');
+                btnFlower.setAttribute('aria-selected', 'false');
+                btnPlant.className = 'flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-sm sm:text-base font-bold transition-all duration-300 bg-white text-[#354F52] shadow-sm dark:bg-[#52796F] dark:text-white';
+                btnFlower.className = 'flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-sm sm:text-base font-bold transition-all duration-300 text-gray-500 hover:text-[#E76F51] dark:text-gray-400';
+            } else {
+                btnFlower.setAttribute('aria-selected', 'true');
+                btnPlant.setAttribute('aria-selected', 'false');
+                btnFlower.className = 'flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-sm sm:text-base font-bold transition-all duration-300 bg-white text-[#E76F51] shadow-sm dark:bg-[#E76F51] dark:text-white';
+                btnPlant.className = 'flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-sm sm:text-base font-bold transition-all duration-300 text-gray-500 hover:text-[#354F52] dark:text-gray-400';
+            }
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const container = document.getElementById('product-grid');
+            if (!container) return;
+            const t = TRANSLATIONS[language];
+
+            try {
+                const filtered = getSortedData().filter(item => matchesQuery(item, searchQuery));
+
+                if (filtered.length === 0) {
+                    container.innerHTML = `
+                        <div class="col-span-full text-center py-20 sm:py-28 flex flex-col items-center px-4">
+                            <i data-lucide="leaf" class="w-16 h-16 text-gray-300 dark:text-gray-600 mb-5"></i>
+                            <p class="text-xl sm:text-2xl text-gray-500 dark:text-gray-300 font-bold mb-2">${t.noData}</p>
+                            <p class="text-sm text-gray-400 dark:text-gray-400 mb-6 max-w-md">${t.reqEmptyHint}</p>
+                            <button type="button" id="empty-request-btn" class="px-6 py-3.5 rounded-2xl bg-[#52796F] hover:bg-[#354F52] text-white font-bold shadow-lg transition-all active:scale-95 flex items-center gap-2">
+                                <i data-lucide="sprout" class="w-5 h-5"></i>
+                                <span>${t.reqEmptyCta}${searchQuery.trim() ? `: "${escapeHtml(searchQuery.trim())}"` : ''}</span>
+                            </button>
+                        </div>`;
+                    document.getElementById('empty-request-btn')?.addEventListener('click', () => openRequestModal(searchQuery));
+                    lucide.createIcons();
+                    return;
+                }
+
+                container.innerHTML = filtered.map((item, index) => {
+                    const displayName = escapeHtml(itemName(item));
+                    const priceText = formatProductPriceRange(item);
+                    const sizeBadge = getProductSizeBadge(item);
+                    const albumImages = getProductImages(item);
+                    const photoCount = albumImages.length;
+                    const isOut = item.inStock === false;
+
+                    return `
+                    <article onclick="openProductModal(${Number(item.id)})" class="group relative rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden shadow-sm transition-all duration-300 cursor-pointer transform md:hover:-translate-y-2 hover-blur-bg border flex flex-col h-full animate-fadeInUp bg-white border-transparent hover:shadow-xl dark:bg-[#2D3A37] dark:border-[#3E4E4A] ${isOut ? 'opacity-75' : ''}" style="animation-delay: ${Math.min(index * 45, 360)}ms">
+                        <div class="relative aspect-[3/4] overflow-hidden">
+                            <img onerror="this.onerror=null;this.src=PLACEHOLDER_IMG" src="${escapeHtml(albumImages[0])}" alt="${displayName}" loading="lazy" decoding="async" class="bg-image w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-70 group-hover:opacity-85 transition-opacity duration-300"></div>
+
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 water-droplet pointer-events-none" aria-hidden="true">
+                                <i data-lucide="droplets" class="text-blue-200 drop-shadow-xl opacity-90 w-12 h-12"></i>
+                            </div>
+
+                            <!-- Badges -->
+                            <div class="absolute top-2.5 left-2.5 right-2.5 sm:top-4 sm:left-4 sm:right-4 flex items-start justify-between gap-1.5 pointer-events-none">
+                                <div class="flex flex-col items-start gap-1.5 min-w-0">
+                                    <div class="bg-white/95 backdrop-blur-md px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[#354F52] font-bold shadow-md text-[11px] sm:text-sm tracking-wide border border-white/60 max-w-full truncate">
+                                        ${priceText}
+                                    </div>
+                                    ${sizeBadge ? `<div class="bg-[#354F52]/90 backdrop-blur-md px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-white font-semibold shadow-md text-[10px] sm:text-xs border border-white/20 max-w-full truncate">${escapeHtml(sizeBadge)}</div>` : ''}
+                                </div>
+                                ${isOut
+                                    ? `<span class="bg-red-600/95 text-white px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-bold shadow">${t.outOfStock}</span>`
+                                    : (item.featured ? `<span class="bg-[#E76F51]/95 text-white px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold shadow">${t.featured}</span>` : '')
+                                }
+                            </div>
+
+                            ${photoCount > 1 ? `
+                                <div class="absolute bottom-14 sm:bottom-20 right-2.5 sm:right-4 z-10 bg-black/55 backdrop-blur-md text-white px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold flex items-center gap-1 border border-white/15">
+                                    <i data-lucide="images" class="w-3 h-3"></i> ${photoCount}
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-3 pt-10 sm:p-6 sm:pt-16 bg-gradient-to-t from-black/85 via-black/45 to-transparent">
+                            <h3 class="text-sm sm:text-xl font-bold text-white mb-0.5 drop-shadow-md leading-snug">${displayName}</h3>
+                            <p class="text-[#A8D5BA] text-xs sm:text-sm font-medium flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                ${t.clickDetails} <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </p>
+                        </div>
+                    </article>`;
+                }).join('');
+
+                lucide.createIcons();
+            } catch (err) {
+                console.error('Render error:', err);
+                container.innerHTML = `<div class="col-span-full text-center py-20 text-gray-500">Unable to display products. Please refresh the page.</div>`;
+            }
+        }
+
+        // ============================================================
+        // 8. PRODUCT DETAIL MODAL & PHOTO ALBUM LIGHTBOX
+        // ============================================================
+        function openProductModal(id) {
+            selectedItem = findProduct(id);
+            if (!selectedItem) return;
+
+            selectedSizeIndex = 0;
+            modalQty = 1;
+            currentAlbum = getProductImages(selectedItem);
+            currentAlbumIndex = 0;
+
+            const modalContent = document.getElementById('modal-content');
+            const t = TRANSLATIONS[language];
+            const displayName = escapeHtml(itemName(selectedItem));
+            const displayDesc = escapeHtml(itemDesc(selectedItem));
+            const sizes = getProductSizes(selectedItem);
+            const activeSize = sizes ? sizes[selectedSizeIndex] : null;
+            const currentPrice = activeSize ? Number(activeSize.price) : Number(selectedItem.price);
+            const isOut = selectedItem.inStock === false;
+
+            const telegramMsg = activeSize
+                ? `សួស្តីបង! ខ្ញុំចង់សាកសួរព័ត៌មានអំពី ${itemName(selectedItem)} (${sizeLabel(activeSize)} - ${formatPrice(currentPrice)})`
+                : `សួស្តីបង! ខ្ញុំចង់សាកសួរព័ត៌មានអំពី ${itemName(selectedItem)} (${formatPrice(currentPrice)})`;
+
+            const hasMultiplePhotos = currentAlbum.length > 1;
+
+            modalContent.innerHTML = `
+                <!-- Image / Album Side -->
+                <div class="w-full md:w-1/2 flex flex-col flex-shrink-0 bg-[#EAE8E2] dark:bg-[#1C2321]">
+                    <div class="relative w-full h-[40vh] min-h-[260px] md:h-full md:min-h-[480px] flex-1 overflow-hidden select-none"
+                         ontouchstart="handleAlbumTouchStart(event)"
+                         ontouchend="handleAlbumTouchEnd(event)">
+                        <img id="modal-product-img"
+                             data-img-src="${escapeHtml(currentAlbum[0])}"
+                             onerror="this.onerror=null;this.src=PLACEHOLDER_IMG"
+                             src="${escapeHtml(currentAlbum[0])}"
+                             alt="${displayName}"
+                             onclick="openLightbox()"
+                             class="absolute inset-0 w-full h-full object-cover cursor-zoom-in transition-opacity duration-300">
+
+                        <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/40 to-transparent pointer-events-none"></div>
+                        <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 to-transparent pointer-events-none"></div>
+
+                        <div class="absolute top-4 left-4 flex gap-2 z-10">
+                            <button type="button" aria-label="Close Modal" onclick="closeModal('product-modal')" class="bg-black/40 hover:bg-black/60 text-white p-2.5 rounded-full backdrop-blur-md transition-colors">
+                                <i data-lucide="x" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                        <div class="absolute top-4 right-4 flex gap-2 z-10">
+                            <button type="button" aria-label="Fullscreen Photo" onclick="openLightbox()" class="bg-black/40 hover:bg-black/60 text-white p-2.5 rounded-full backdrop-blur-md transition-colors">
+                                <i data-lucide="maximize-2" class="w-5 h-5"></i>
+                            </button>
+                            <button type="button" aria-label="Share" onclick="shareProduct()" class="bg-black/40 hover:bg-black/60 text-white p-2.5 rounded-full backdrop-blur-md transition-colors">
+                                <i data-lucide="share-2" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+
+                        ${hasMultiplePhotos ? `
+                            <button type="button" aria-label="Previous Photo" onclick="prevAlbumImage()" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 bg-black/40 hover:bg-black/65 text-white p-2.5 rounded-full backdrop-blur-md transition-colors">
+                                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                            </button>
+                            <button type="button" aria-label="Next Photo" onclick="nextAlbumImage()" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 bg-black/40 hover:bg-black/65 text-white p-2.5 rounded-full backdrop-blur-md transition-colors">
+                                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </button>
+                            <div id="album-counter" class="absolute bottom-3 right-3 z-10 bg-black/55 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full">
+                                1 / ${currentAlbum.length}
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    ${hasMultiplePhotos ? `
+                        <div id="album-thumbs" class="flex items-center gap-2 p-2.5 bg-white/90 dark:bg-[#232D2A] border-t border-gray-200/70 dark:border-[#3E4E4A] overflow-x-auto">
+                            ${currentAlbum.map((src, idx) => `
+                                <button type="button" onclick="setAlbumImage(${idx})" data-thumb-idx="${idx}" class="relative w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 border-2 transition-all ${idx === 0 ? 'border-[#52796F] dark:border-[#84A98C] scale-105 shadow-md' : 'border-transparent opacity-65 hover:opacity-100'}">
+                                    <img onerror="this.onerror=null;this.src=PLACEHOLDER_IMG" src="${escapeHtml(src)}" alt="" class="w-full h-full object-cover">
+                                </button>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+
+                <!-- Content Side -->
+                <div class="w-full md:w-1/2 p-5 sm:p-7 md:p-9 flex flex-col md:overflow-y-auto">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <div class="flex items-center gap-2 mb-2.5">
+                                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-wide uppercase ${selectedItem.category === 'plant' ? 'bg-[#52796F]/10 text-[#52796F] dark:bg-[#84A98C]/20 dark:text-[#84A98C]' : 'bg-[#E76F51]/10 text-[#E76F51] dark:bg-[#E76F51]/20 dark:text-[#E76F51]'}">
+                                    ${selectedItem.category === 'plant' ? t.plants : t.flowers}
+                                </span>
+                                ${isOut ? `<span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-300">${t.outOfStock}</span>` : ''}
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-bold leading-tight text-[#2D4F1E] dark:text-[#84A98C]">${displayName}</h2>
+                        </div>
+                        <button type="button" aria-label="Close Product" onclick="closeModal('product-modal')" class="hidden md:block opacity-45 hover:opacity-100 transition-opacity p-1">
+                            <i data-lucide="x" class="w-7 h-7"></i>
+                        </button>
+                    </div>
+
+                    <div class="mb-5">
+                        <p class="text-sm sm:text-base leading-relaxed opacity-85 font-light text-[#4A4E4D] dark:text-[#EAE8E2]">${displayDesc}</p>
+                    </div>
+
+                    ${sizes ? `
+                        <div class="mb-5">
+                            <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5 flex items-center gap-1.5">
+                                <i data-lucide="sprout" class="w-4 h-4 text-[#52796F] dark:text-[#84A98C]"></i>
+                                ${t.selectSize}
+                            </p>
+                            <div class="grid grid-cols-2 gap-3" id="size-selector">
+                                ${sizes.map((size, idx) => `
+                                    <button type="button" onclick="selectSize(${idx})" data-size-idx="${idx}" class="size-option p-3 rounded-2xl border-2 text-left transition-all duration-200 ${idx === 0 ? 'border-[#52796F] bg-[#52796F]/10 dark:border-[#84A98C] dark:bg-[#84A98C]/15 shadow-sm' : 'border-gray-200 dark:border-[#3E4E4A] hover:border-[#84A98C]'}">
+                                        <div class="font-bold text-sm text-[#2D4F1E] dark:text-white">${escapeHtml(sizeLabel(size))}</div>
+                                        <div class="text-xs sm:text-sm font-bold text-[#E76F51] mt-0.5">${formatPrice(size.price)}</div>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <!-- Sticky Bottom Action Bar on Mobile -->
+                    <div class="mt-auto pt-4 border-t border-gray-100 dark:border-[#3E4E4A] sticky bottom-0 bg-white dark:bg-[#2D3A37] pb-1">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="opacity-60 text-xs sm:text-sm font-medium uppercase tracking-wider">${t.priceLabel}</span>
+                            <div class="text-right">
+                                <span id="modal-price" class="text-2xl sm:text-3xl font-bold text-[#2D4F1E] dark:text-[#84A98C]">${formatPrice(currentPrice)}</span>
+                                <div id="modal-price-note" class="text-xs opacity-60 h-4 mt-0.5"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <div class="flex items-center gap-1 bg-gray-100 dark:bg-[#1C2321] rounded-2xl p-1">
+                                <button type="button" aria-label="Decrease quantity" onclick="changeModalQty(-1)" ${isOut ? 'disabled' : ''} class="w-9 h-9 rounded-xl bg-white dark:bg-[#2D3A37] font-bold text-lg shadow-sm active:scale-90 transition-transform disabled:opacity-40">−</button>
+                                <input id="modal-qty" type="number" inputmode="numeric" min="1" max="999" value="1" aria-label="Quantity" ${isOut ? 'disabled' : ''} oninput="setModalQty(this.value)" onblur="syncModalQty()" class="qty-input w-12 text-center font-bold text-base bg-transparent outline-none">
+                                <button type="button" aria-label="Increase quantity" onclick="changeModalQty(1)" ${isOut ? 'disabled' : ''} class="w-9 h-9 rounded-xl bg-white dark:bg-[#2D3A37] font-bold text-lg shadow-sm active:scale-90 transition-transform disabled:opacity-40">+</button>
+                            </div>
+                            <button type="button" onclick="addCurrentToCart()" ${isOut ? 'disabled' : ''} class="flex-1 bg-[#E76F51] hover:bg-[#d9603f] disabled:bg-gray-400 disabled:cursor-not-allowed text-white py-3.5 px-4 rounded-2xl font-bold text-sm sm:text-base shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2">
+                                <i data-lucide="shopping-cart" class="w-5 h-5"></i> ${isOut ? t.outOfStock : t.addToCart}
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <a id="modal-telegram-btn" href="https://t.me/${CONFIG.telegramUsername}?text=${encodeURIComponent(telegramMsg)}" target="_blank" rel="noopener noreferrer" class="bg-[#0088CC] hover:bg-[#0077B5] text-white py-3 px-3 rounded-xl font-bold text-xs sm:text-sm shadow transition-all active:scale-95 flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i> ${t.askTelegram}
+                            </a>
+                            <a href="${CONFIG.phoneHref}" class="bg-[#52796F] hover:bg-[#354F52] dark:bg-[#84A98C] dark:hover:bg-[#52796F] text-white py-3 px-3 rounded-xl font-bold text-xs sm:text-sm shadow transition-all active:scale-95 flex items-center justify-center gap-2">
+                                <i data-lucide="phone" class="w-4 h-4"></i> ${t.callUs}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            openModal('product-modal');
+            lucide.createIcons();
+        }
+
+        function selectSize(idx) {
+            if (!selectedItem) return;
+            const sizes = getProductSizes(selectedItem);
+            if (!sizes || !sizes[idx]) return;
+
+            selectedSizeIndex = idx;
+            const activeSize = sizes[idx];
+            const currentPrice = Number(activeSize.price);
+
+            document.querySelectorAll('#size-selector .size-option').forEach((btn, i) => {
+                btn.className = i === idx
+                    ? 'size-option p-3 rounded-2xl border-2 text-left transition-all duration-200 border-[#52796F] bg-[#52796F]/10 dark:border-[#84A98C] dark:bg-[#84A98C]/15 shadow-sm'
+                    : 'size-option p-3 rounded-2xl border-2 text-left transition-all duration-200 border-gray-200 dark:border-[#3E4E4A] hover:border-[#84A98C]';
+            });
+
+            updateModalPrice();
+
+            const tgBtn = document.getElementById('modal-telegram-btn');
+            if (tgBtn) {
+                const msg = `សួស្តីបង! ខ្ញុំចង់សាកសួរព័ត៌មានអំពី ${itemName(selectedItem)} (${sizeLabel(activeSize)} - ${formatPrice(currentPrice)})`;
+                tgBtn.href = `https://t.me/${CONFIG.telegramUsername}?text=${encodeURIComponent(msg)}`;
+            }
+
+            if (activeSize.image) {
+                const albumIdx = currentAlbum.indexOf(activeSize.image);
+                if (albumIdx !== -1 && albumIdx !== currentAlbumIndex) setAlbumImage(albumIdx);
+            }
+        }
+
+        function setAlbumImage(idx) {
+            if (!currentAlbum.length) return;
+            currentAlbumIndex = (idx + currentAlbum.length) % currentAlbum.length;
+            const targetSrc = currentAlbum[currentAlbumIndex];
+
+            const modalImg = document.getElementById('modal-product-img');
+            if (modalImg && modalImg.getAttribute('data-img-src') !== targetSrc) {
+                modalImg.setAttribute('data-img-src', targetSrc);
+                modalImg.onerror = function () { this.onerror = null; this.src = PLACEHOLDER_IMG; };
+                modalImg.src = targetSrc;
+            }
+
+            const counter = document.getElementById('album-counter');
+            if (counter) counter.innerText = `${currentAlbumIndex + 1} / ${currentAlbum.length}`;
+
+            document.querySelectorAll('#album-thumbs button[data-thumb-idx]').forEach((btn, i) => {
+                btn.className = i === currentAlbumIndex
+                    ? 'relative w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 border-2 transition-all border-[#52796F] dark:border-[#84A98C] scale-105 shadow-md'
+                    : 'relative w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 border-2 transition-all border-transparent opacity-65 hover:opacity-100';
+            });
+
+            const lightbox = document.getElementById('image-lightbox');
+            if (lightbox && !lightbox.classList.contains('hidden')) updateLightboxView();
+        }
+
+        function prevAlbumImage() { if (currentAlbum.length > 1) setAlbumImage(currentAlbumIndex - 1); }
+        function nextAlbumImage() { if (currentAlbum.length > 1) setAlbumImage(currentAlbumIndex + 1); }
+
+        function handleAlbumTouchStart(e) {
+            if (e.touches && e.touches.length) albumTouchStartX = e.touches[0].clientX;
+        }
+        function handleAlbumTouchEnd(e) {
+            if (!e.changedTouches || !e.changedTouches.length || currentAlbum.length <= 1) return;
+            const deltaX = e.changedTouches[0].clientX - albumTouchStartX;
+            if (Math.abs(deltaX) > 40) deltaX < 0 ? nextAlbumImage() : prevAlbumImage();
+        }
+
+        function openLightbox() {
+            const lightbox = document.getElementById('image-lightbox');
+            if (!lightbox || !currentAlbum.length) return;
+            lightbox.classList.remove('hidden');
+            updateLightboxView();
+            lucide.createIcons();
+        }
+
+        function closeLightbox() {
+            document.getElementById('image-lightbox')?.classList.add('hidden');
+        }
+
+        function updateLightboxView() {
+            const img = document.getElementById('lightbox-img');
+            const counter = document.getElementById('lightbox-counter');
+            const prevBtn = document.getElementById('lightbox-prev');
+            const nextBtn = document.getElementById('lightbox-next');
+            const thumbs = document.getElementById('lightbox-thumbs');
+
+            const targetSrc = currentAlbum[currentAlbumIndex] || PLACEHOLDER_IMG;
+            if (img) {
+                img.onerror = function () { this.onerror = null; this.src = PLACEHOLDER_IMG; };
+                img.src = targetSrc;
+                img.alt = selectedItem ? `${itemName(selectedItem)} (${currentAlbumIndex + 1}/${currentAlbum.length})` : 'Product photo';
+            }
+            if (counter) counter.innerText = currentAlbum.length > 1 ? `${currentAlbumIndex + 1} / ${currentAlbum.length}` : '';
+
+            const showArrows = currentAlbum.length > 1;
+            prevBtn?.classList.toggle('hidden', !showArrows);
+            nextBtn?.classList.toggle('hidden', !showArrows);
+
+            if (thumbs) {
+                thumbs.innerHTML = showArrows ? currentAlbum.map((src, idx) => `
+                    <button type="button" onclick="setAlbumImage(${idx})" class="w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 border-2 transition-all ${idx === currentAlbumIndex ? 'border-white scale-105' : 'border-transparent opacity-50 hover:opacity-100'}">
+                        <img onerror="this.onerror=null;this.src=PLACEHOLDER_IMG" src="${escapeHtml(src)}" alt="" class="w-full h-full object-cover">
+                    </button>
+                `).join('') : '';
+            }
+        }
+
+        function closeModal(id) {
+            if (id === 'khqr-modal') {
+                clearInterval(payTimer);
+                clearInterval(pollTimer);
+            }
+            document.getElementById(id)?.classList.add('hidden');
+        }
+
+        function openModal(id) {
+            document.getElementById(id)?.classList.remove('hidden');
+        }
+
+        // ============================================================
+        // 9. CUSTOM PLANT REQUEST & SHARING
+        // ============================================================
+        function openRequestModal(prefillName = '') {
+            const nameInput = document.getElementById('req-plant-name');
+            const qtyInput = document.getElementById('req-plant-qty');
+            const notesInput = document.getElementById('req-plant-notes');
+
+            if (nameInput) nameInput.value = (prefillName || '').trim();
+            if (qtyInput) qtyInput.value = '';
+            if (notesInput) notesInput.value = '';
+
+            openModal('request-modal');
+            lucide.createIcons();
+            setTimeout(() => nameInput?.focus(), 100);
+        }
+
+        function submitPlantRequest(event) {
+            event.preventDefault();
+            // Honeypot check
+            if (document.getElementById('req-hp')?.value) return;
+
+            const plantName = (document.getElementById('req-plant-name')?.value || '').trim();
+            const qty = (document.getElementById('req-plant-qty')?.value || '').trim();
+            const notes = (document.getElementById('req-plant-notes')?.value || '').trim();
+            if (!plantName) return;
+
+            let msg;
+            if (language === 'kh') {
+                msg = `សួស្តីបង! ខ្ញុំចង់ស្នើសុំស្វែងរករុក្ខជាតិ៖ ${plantName}`;
+                if (qty) msg += `\nទំហំ/ចំនួន៖ ${qty}`;
+                if (notes) msg += `\nព័ត៌មានបន្ថែម៖ ${notes}`;
+            } else {
+                msg = `Hello! I would like to request a plant: ${plantName}`;
+                if (qty) msg += `\nSize/Quantity: ${qty}`;
+                if (notes) msg += `\nNotes: ${notes}`;
+            }
+
+            window.open(`https://t.me/${CONFIG.telegramUsername}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+            showToast(TRANSLATIONS[language].reqSentToast);
+            closeModal('request-modal');
+        }
+
+        function shareProduct() {
+            if (!selectedItem) return;
+            const name = itemName(selectedItem);
+            const sizes = getProductSizes(selectedItem);
+            const activeSize = sizes ? sizes[selectedSizeIndex] : null;
+            const priceText = activeSize
+                ? `${sizeLabel(activeSize)} - ${formatPrice(activeSize.price)}`
+                : formatPrice(selectedItem.price);
+            const text = `Check out ${name} at Tano Garden! Price: ${priceText}`;
+
+            if (navigator.share) {
+                navigator.share({ title: name, text, url: window.location.href }).catch(() => {});
+            } else if (navigator.clipboard?.writeText) {
+                navigator.clipboard.writeText(window.location.href)
+                    .then(() => showToast(TRANSLATIONS[language].linkCopied))
+                    .catch(() => {});
+            }
+        }
+
+        // ============================================================
+        // 10. THEME & LANGUAGE PERSISTENCE
+        // ============================================================
+        function syncThemeIcon() {
+            const icon = document.getElementById('theme-icon');
+            if (!icon) return;
+            if (isDarkMode) {
+                icon.setAttribute('data-lucide', 'sun');
+                icon.classList.remove('text-[#2F3E46]');
+                icon.classList.add('text-[#F4A261]');
+            } else {
+                icon.setAttribute('data-lucide', 'moon');
+                icon.classList.remove('text-[#F4A261]');
+                icon.classList.add('text-[#2F3E46]');
+            }
+        }
+
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            document.documentElement.classList.toggle('dark', isDarkMode);
+            lsSet(LS_THEME, isDarkMode ? 'dark' : 'light');
+            syncThemeIcon();
+            lucide.createIcons();
+        }
+
+        function toggleLanguage() {
+            language = language === 'kh' ? 'en' : 'kh';
+            lsSet(LS_LANG, language);
+            updateLanguageUI();
+            renderProducts();
+
+            if (selectedItem && !document.getElementById('product-modal').classList.contains('hidden')) {
+                const prevSize = selectedSizeIndex;
+                const prevPhoto = currentAlbumIndex;
+                const prevQty = modalQty;
+                openProductModal(selectedItem.id);
+                if (getProductSizes(selectedItem) && prevSize > 0) selectSize(prevSize);
+                if (prevPhoto > 0) setAlbumImage(prevPhoto);
+                modalQty = prevQty;
+                syncModalQty();
+            }
+            renderCart();
+            if (currentOrder && !document.getElementById('khqr-modal').classList.contains('hidden')) showKHQR();
+        }
+
+        function updateLanguageUI() {
+            const t = TRANSLATIONS[language];
+            document.documentElement.lang = language === 'kh' ? 'km' : 'en';
+
+            setText('nav-title', t.title);
+            setText('lang-pill', t.langSwitch);
+
+            const desktopSearch = document.getElementById('desktop-search');
+            if (desktopSearch) desktopSearch.placeholder = t.searchPlaceholder;
+            const mobileSearch = document.getElementById('mobile-search');
+            if (mobileSearch) mobileSearch.placeholder = t.searchPlaceholder;
+
+            setText('hero-title', t.heroTitle);
+            setText('hero-subtitle', t.heroSubtitle);
+            setText('promo-subtitle', t.promoSubtitle);
+            setText('promo-title', t.promoTitle);
+            setText('cat-plant-text', t.plants);
+            setText('cat-flower-text', t.flowers);
+            setText('faq-title', t.faqTitle);
+            setText('faq-1-q', t.faq1Q);
+            setText('faq-1-a', t.faq1A);
+            setText('faq-2-q', t.faq2Q);
+            setText('faq-2-a', t.faq2A);
+            setText('footer-thank', t.thankYou);
+            setText('footer-msg', `"${t.thankYouMessage}"`);
+            setText('footer-contact', t.contactUs);
+            setText('about-dev-label', t.aboutDev);
+            setText('sort-label', t.sortLabel);
+            setText('sort-default', t.sortDefault);
+            setText('sort-asc', t.sortAsc);
+            setText('sort-desc', t.sortDesc);
+
+            // Address marquee text
+            const addr = language === 'kh' ? CONFIG.addressKh : CONFIG.addressEn;
+            document.querySelectorAll('.shop-address-text').forEach(el => { el.innerText = addr; });
+
+            // Promo Modal
+            setText('promo-modal-title', t.promoModalTitle);
+            setText('promo-modal-offer', t.promoModalOffer);
+            setText('promo-desc', t.promoDesc);
+            setText('promo-cond-title', t.promoCondTitle);
+            setText('cond-1', t.cond1);
+            setText('cond-2', t.cond2);
+            setText('cond-3', t.cond3);
+            setText('btn-close-promo', t.btnClose);
+
+            // Footer & Request Modal
+            setText('chat-telegram-label', t.chatTelegramLabel);
+            setText('facebook-label', t.facebookLabel);
+            setText('req-banner-badge', t.reqBannerBadge);
+            setText('req-banner-title', t.reqBannerTitle);
+            setText('req-banner-desc', t.reqBannerDesc);
+            setText('req-banner-btn', t.reqBannerBtn);
+            setText('req-modal-title', t.reqModalTitle);
+            setText('req-modal-sub', t.reqModalSub);
+            setText('req-label-name', t.reqLabelName);
+            setText('req-label-qty', t.reqLabelQty);
+            setText('req-label-notes', t.reqLabelNotes);
+            setText('req-submit-btn', t.reqSubmitBtn);
+            setText('req-call-btn', t.reqCallBtn);
+
+            const reqNameInput = document.getElementById('req-plant-name');
+            if (reqNameInput) reqNameInput.placeholder = t.reqPlaceholderName;
+            const reqQtyInput = document.getElementById('req-plant-qty');
+            if (reqQtyInput) reqQtyInput.placeholder = t.reqPlaceholderQty;
+            const reqNotesInput = document.getElementById('req-plant-notes');
+            if (reqNotesInput) reqNotesInput.placeholder = t.reqPlaceholderNotes;
+
+            setText('cart-title', t.cart);
+            setText('orders-modal-title', t.orderHistory);
+        }
+
+        // ============================================================
+        // 11. CART & AUTOMATIC "BUY 50 GET 1 FREE" PROMO CALCULATION
+        // ============================================================
+        function saveCart() {
+            lsSet(LS_CART, cart);
+            renderCartBadge();
+        }
+
+        function cartUnitPrice(item, sizeIdx) {
+            const sizes = getProductSizes(item);
+            return sizes ? Number((sizes[sizeIdx] || sizes[0]).price) : Number(item.price || 0);
+        }
+
+        function cartLines() {
+            const lines = [];
+            cart.forEach(c => {
+                const item = findProduct(c.id);
+                if (!item || item.inStock === false) return;
+                const sizes = getProductSizes(item);
+                const safeSizeIdx = sizes && sizes[c.sizeIdx] ? c.sizeIdx : 0;
+                const size = sizes ? sizes[safeSizeIdx] : null;
+                lines.push({ item, size, qty: c.qty, sizeIdx: safeSizeIdx, price: cartUnitPrice(item, safeSizeIdx) });
+            });
+            return lines;
+        }
+
+        // Calculates subtotal, automatic "Buy 50 Get 1 Free" discount, and final total
+        function getCartTotals() {
+            const lines = cartLines();
+            const totalQty = lines.reduce((sum, l) => sum + l.qty, 0);
+            const subtotal = lines.reduce((sum, l) => sum + l.price * l.qty, 0);
+            let freeCount = Math.floor(totalQty / CONFIG.promoThreshold);
+            let discount = 0;
+
+            if (freeCount > 0 && lines.length > 0) {
+                const minUnitPrice = Math.min(...lines.map(l => l.price));
+                discount = freeCount * minUnitPrice;
+            }
+            return {
+                lines,
+                totalQty,
+                subtotal,
+                freeCount,
+                discount,
+                total: Math.max(0, subtotal - discount)
+            };
+        }
+
+        function renderCartBadge() {
+            const badge = document.getElementById('cart-badge');
+            if (!badge) return;
+            const n = cart.reduce((sum, c) => sum + c.qty, 0);
+            badge.textContent = n > 99 ? '99+' : n;
+            badge.classList.toggle('hidden', n === 0);
+            badge.classList.remove('cart-bump');
+            void badge.offsetWidth;
+            if (n > 0) badge.classList.add('cart-bump');
+        }
+
+        function modalUnitPrice() {
+            if (!selectedItem) return 0;
+            const sizes = getProductSizes(selectedItem);
+            return sizes ? Number(sizes[selectedSizeIndex].price) : Number(selectedItem.price || 0);
+        }
+
+        function updateModalPrice() {
+            const unit = modalUnitPrice();
+            const priceEl = document.getElementById('modal-price');
+            const noteEl = document.getElementById('modal-price-note');
+            if (priceEl) priceEl.innerText = formatPrice(unit * modalQty);
+            if (noteEl) noteEl.innerText = modalQty > 1 ? `${formatPrice(unit)} × ${modalQty}` : '';
+        }
+
+        function syncModalQty() {
+            const el = document.getElementById('modal-qty');
+            if (el) el.value = modalQty;
+            updateModalPrice();
+        }
+
+        function setModalQty(value) {
+            const n = parseInt(value, 10);
+            if (isNaN(n)) return;
+            modalQty = Math.min(999, Math.max(1, n));
+            updateModalPrice();
+        }
+
+        function changeModalQty(delta) {
+            modalQty = Math.min(999, Math.max(1, modalQty + delta));
+            syncModalQty();
+        }
+
+        function addCurrentToCart() {
+            if (!selectedItem || selectedItem.inStock === false) return;
+            const sizeIdx = getProductSizes(selectedItem) ? selectedSizeIndex : 0;
+            const found = cart.find(c => c.id === selectedItem.id && c.sizeIdx === sizeIdx);
+            if (found) found.qty = Math.min(999, found.qty + modalQty);
+            else cart.push({ id: selectedItem.id, sizeIdx, qty: modalQty });
+            saveCart();
+            renderCart();
+            modalQty = 1;
+            syncModalQty();
+            showToast(TRANSLATIONS[language].addedToCart);
+        }
+
+        function changeCartQty(id, sizeIdx, delta) {
+            const c = cart.find(x => x.id === id && x.sizeIdx === sizeIdx);
+            if (!c) return;
+            c.qty += delta;
+            if (c.qty <= 0) {
+                removeCartLine(id, sizeIdx);
+                return;
+            }
+            c.qty = Math.min(999, c.qty);
+            saveCart();
+            renderCart();
+        }
+
+        function removeCartLine(id, sizeIdx) {
+            const removed = cart.find(x => x.id === id && x.sizeIdx === sizeIdx);
+            if (!removed) return;
+            lastRemovedCartItem = { ...removed };
+            cart = cart.filter(x => !(x.id === id && x.sizeIdx === sizeIdx));
+            saveCart();
+            renderCart();
+
+            const t = TRANSLATIONS[language];
+            showToast(t.removedFromCart, t.undo, () => {
+                if (!lastRemovedCartItem) return;
+                const existing = cart.find(x => x.id === lastRemovedCartItem.id && x.sizeIdx === lastRemovedCartItem.sizeIdx);
+                if (existing) existing.qty += lastRemovedCartItem.qty;
+                else cart.push(lastRemovedCartItem);
+                lastRemovedCartItem = null;
+                saveCart();
+                renderCart();
+            });
+        }
+
+        function openCart() {
+            renderCart();
+            openModal('cart-drawer');
+        }
+
+        function renderCart() {
+            const t = TRANSLATIONS[language];
+            const itemsEl = document.getElementById('cart-items');
+            const footEl = document.getElementById('cart-footer');
+            if (!itemsEl || !footEl) return;
+
+            const totals = getCartTotals();
+            if (totals.lines.length === 0) {
+                itemsEl.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-gray-400 py-16">
+                        <i data-lucide="shopping-cart" class="w-16 h-16 mb-4 opacity-35"></i>
+                        <p class="font-bold">${t.cartEmpty}</p>
+                    </div>`;
+                footEl.innerHTML = '';
+                lucide.createIcons();
+                return;
+            }
+
+            itemsEl.innerHTML = totals.lines.map(l => `
+                <div class="flex gap-3 items-center bg-gray-50 dark:bg-[#1C2321] p-3 rounded-2xl">
+                    <img src="${escapeHtml(getProductImages(l.item)[0])}" onerror="this.onerror=null;this.src=PLACEHOLDER_IMG" class="w-16 h-16 rounded-xl object-cover flex-shrink-0" alt="">
+                    <div class="flex-1 min-w-0">
+                        <div class="font-bold text-sm truncate">${escapeHtml(itemName(l.item))}</div>
+                        ${l.size ? `<div class="text-xs text-gray-500 dark:text-gray-400">${escapeHtml(sizeLabel(l.size))}</div>` : ''}
+                        <div class="flex items-center justify-between mt-0.5">
+                            <span class="text-xs text-gray-500 dark:text-gray-400">${formatPrice(l.price)} × ${l.qty}</span>
+                            <span class="text-sm font-bold text-[#E76F51]">${formatPrice(l.price * l.qty)}</span>
+                        </div>
+                        <div class="flex items-center gap-2 mt-1.5">
+                            <button type="button" aria-label="Decrease" onclick="changeCartQty(${l.item.id}, ${l.sizeIdx}, -1)" class="w-7 h-7 rounded-full bg-white dark:bg-[#2D3A37] border border-gray-200 dark:border-[#3E4E4A] font-bold">−</button>
+                            <span class="w-7 text-center font-bold text-sm">${l.qty}</span>
+                            <button type="button" aria-label="Increase" onclick="changeCartQty(${l.item.id}, ${l.sizeIdx}, 1)" class="w-7 h-7 rounded-full bg-white dark:bg-[#2D3A37] border border-gray-200 dark:border-[#3E4E4A] font-bold">+</button>
+                        </div>
+                    </div>
+                    <button type="button" aria-label="${t.remove}" onclick="removeCartLine(${l.item.id}, ${l.sizeIdx})" class="p-2 text-gray-400 hover:text-red-500 transition-colors">
+                        <i data-lucide="trash-2" class="w-5 h-5"></i>
+                    </button>
+                </div>`).join('');
+
+            const prevName = document.getElementById('cust-name')?.value || '';
+            const prevPhone = document.getElementById('cust-phone')?.value || '';
+
+            footEl.innerHTML = `
+                <input id="cust-name" type="text" placeholder="${t.custName}" value="${escapeHtml(prevName)}" class="w-full px-4 py-2.5 rounded-xl bg-[#F2F0EB] dark:bg-[#1C2321] border border-[#E0DCD3] dark:border-[#3E4E4A] outline-none text-sm">
+                <input id="cust-phone" type="tel" placeholder="${t.custPhone}" value="${escapeHtml(prevPhone)}" class="w-full px-4 py-2.5 rounded-xl bg-[#F2F0EB] dark:bg-[#1C2321] border border-[#E0DCD3] dark:border-[#3E4E4A] outline-none text-sm">
+
+                <div class="space-y-1 pt-1 text-sm">
+                    ${totals.discount > 0 ? `
+                        <div class="flex justify-between opacity-70">
+                            <span>${t.subtotal}</span>
+                            <span>${formatPrice(totals.subtotal)}</span>
+                        </div>
+                        <div class="flex justify-between text-green-600 dark:text-[#84A98C] font-bold">
+                            <span>${t.promoApplied} (×${totals.freeCount})</span>
+                            <span>-${formatPrice(totals.discount)}</span>
+                        </div>
+                    ` : ''}
+                    <div class="flex items-center justify-between pt-1">
+                        <span class="font-medium opacity-75 uppercase text-xs tracking-wider">${t.total}</span>
+                        <span class="text-2xl sm:text-3xl font-bold text-[#2D4F1E] dark:text-[#84A98C]">${formatPrice(totals.total)}</span>
+                    </div>
+                    <p class="text-[11px] opacity-60 text-right">${t.deliveryNote}</p>
+                </div>
+
+                <div class="flex flex-col gap-2 pt-1">
+                    <button type="button" onclick="startCheckout()" class="w-full bg-[#E1232E] hover:bg-[#c71e28] text-white py-3.5 rounded-2xl font-bold text-base shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <i data-lucide="qr-code" class="w-5 h-5"></i> ${t.payKhqr}
+                    </button>
+                    <button type="button" onclick="orderViaTelegram()" class="w-full bg-[#0088CC] hover:bg-[#0077B5] text-white py-3 rounded-2xl font-bold text-sm shadow transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i> ${t.orderTelegram}
+                    </button>
+                </div>`;
+            lucide.createIcons();
+        }
+
+        function initCart() {
+            const raw = lsGet(LS_CART, []);
+            // Validate against current catalog so deleted/out-of-stock products never crash cart or receipt
+            cart = Array.isArray(raw)
+                ? raw.filter(c => {
+                    const p = findProduct(c.id);
+                    return p && p.inStock !== false && Number(c.qty) > 0;
+                }).map(c => ({ id: c.id, sizeIdx: Number(c.sizeIdx || 0), qty: Math.min(999, Math.max(1, parseInt(c.qty, 10))) }))
+                : [];
+            saveCart();
+            renderCart();
+
+            // Restore an unexpired pending KHQR order if the page was refreshed
+            const pending = lsGet(LS_PENDING, null);
+            if (pending && pending.expiresAt > Date.now()) {
+                currentOrder = pending;
+                showKHQR();
+            } else if (pending) {
+                lsDel(LS_PENDING);
+            }
+        }
+
+        // ============================================================
+        // 12. KHQR PAYMENT, TELEGRAM ORDER & RECEIPT
+        // ============================================================
+        function tlv(tag, val) {
+            return tag + String(val.length).padStart(2, '0') + val;
+        }
+
+        function crc16(str) {
+            let crc = 0xFFFF;
+            for (let i = 0; i < str.length; i++) {
+                crc ^= str.charCodeAt(i) << 8;
+                for (let j = 0; j < 8; j++) {
+                    crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+                    crc &= 0xFFFF;
+                }
+            }
+            return crc.toString(16).toUpperCase().padStart(4, '0');
+        }
+
+        function buildKHQR(amount, billNo) {
+            const cfg = CONFIG.khqr;
+            const now = Date.now();
+            const exp = now + cfg.expireMinutes * 60 * 1000;
+            const isUSD = cfg.currency === 'USD';
+            const amt = isUSD ? Number(amount).toFixed(2) : String(Math.round(amount));
+            let p = '';
+            p += tlv('00', '01');
+            p += tlv('01', '12');
+            p += tlv('29', tlv('00', cfg.bakongAccountId));
+            p += tlv('52', '5999');
+            p += tlv('53', isUSD ? '840' : '116');
+            p += tlv('54', amt);
+            p += tlv('58', 'KH');
+            p += tlv('59', cfg.merchantName.slice(0, 25));
+            p += tlv('60', cfg.merchantCity.slice(0, 15));
+            p += tlv('62', tlv('01', billNo.slice(0, 25)));
+            p += tlv('99', tlv('00', String(now)) + tlv('01', String(exp)));
+            p += '6304';
+            return { payload: p + crc16(p), expiresAt: exp };
+        }
+
+        function loadQRLib() {
+            return new Promise((resolve, reject) => {
+                if (window.QRCode) return resolve();
+                const s = document.createElement('script');
+                s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+                s.onload = resolve;
+                s.onerror = reject;
+                document.head.appendChild(s);
+            });
+        }
+
+        function makeOrderNo() {
+            const d = new Date();
+            const ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+            return 'TG-' + ymd + '-' + Math.floor(1000 + Math.random() * 9000);
+        }
+
+        function moneyText(order, v) {
+            return order.currency === 'USD' ? formatPrice(v) : Math.round(v) + ' ៛';
+        }
+
+        function buildOrderObject(method = 'KHQR') {
+            const totals = getCartTotals();
+            const orderNo = makeOrderNo();
+            const billNo = orderNo.replace(/-/g, '');
+            const khqr = buildKHQR(totals.total, billNo);
+
+            return {
+                id: orderNo,
+                billNo,
+                method,
+                subtotal: totals.subtotal,
+                discount: totals.discount,
+                freeCount: totals.freeCount,
+                total: totals.total,
+                currency: CONFIG.khqr.currency,
+                customer: {
+                    name: (document.getElementById('cust-name')?.value || '').trim(),
+                    phone: (document.getElementById('cust-phone')?.value || '').trim()
+                },
+                items: totals.lines.map(l => ({
+                    name: l.item.name,
+                    name_en: l.item.name_en || l.item.name,
+                    size: l.size ? l.size.label : '',
+                    size_en: l.size ? (l.size.label_en || l.size.label) : '',
+                    qty: l.qty,
+                    price: l.price
+                })),
+                qr: khqr.payload,
+                expiresAt: khqr.expiresAt,
+                createdAt: Date.now(),
+                status: 'pending'
+            };
+        }
+
+        function buildOrderTelegramMessage(order) {
+            const en = language === 'en';
+            const lines = order.items.map(i => {
+                const nm = en ? i.name_en : i.name;
+                const sz = en ? i.size_en : i.size;
+                return `• ${nm}${sz ? ` (${sz})` : ''} × ${i.qty} = ${moneyText(order, i.price * i.qty)}`;
+            });
+            const parts = [
+                en ? `Hello Tano Garden! Order #${order.id}` : `សួស្តីចម្ការតាណូ! ការបញ្ជាទិញ #${order.id}`,
+                ...lines
+            ];
+            if (order.discount > 0) {
+                parts.push(en ? `Promo (Buy 50 Get 1): -${moneyText(order, order.discount)}` : `ប្រូម៉ូសិន (ទិញ ៥០ ថែម ១): -${moneyText(order, order.discount)}`);
+            }
+            parts.push(`${en ? 'Total' : 'សរុប'}: ${moneyText(order, order.total)}`);
+            if (order.customer?.name) parts.push(`${en ? 'Name' : 'ឈ្មោះ'}: ${order.customer.name}`);
+            if (order.customer?.phone) parts.push(`${en ? 'Phone' : 'ទូរស័ព្ទ'}: ${order.customer.phone}`);
+            return parts.join('\n');
+        }
+
+        function orderViaTelegram() {
+            if (!cartLines().length) return;
+            const order = buildOrderObject('Telegram');
+            delete order.qr;
+            order.status = 'submitted';
+            saveOrderToHistory(order);
+
+            const msg = buildOrderTelegramMessage(order);
+            window.open(`https://t.me/${CONFIG.telegramUsername}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+
+            cart = [];
+            saveCart();
+            renderCart();
+            closeModal('cart-drawer');
+            showReceipt(order);
+        }
+
+        async function startCheckout() {
+            if (!cartLines().length) return;
+            if (CONFIG.khqr.bakongAccountId.startsWith('your_name')) {
+                showToast(TRANSLATIONS[language].noBakong);
+            }
+            currentOrder = buildOrderObject('KHQR');
+            lsSet(LS_PENDING, currentOrder);
+            closeModal('cart-drawer');
+            await showKHQR();
+        }
+
+        async function showKHQR() {
+            const t = TRANSLATIONS[language];
+            const o = currentOrder;
+            if (!o) return;
+
+            const slipMsg = buildOrderTelegramMessage(o) + (language === 'en' ? '\n(Paid via KHQR - attaching slip)' : '\n(បានបង់តាម KHQR - សូមភ្ជាប់រូបភាពវិក្កយបត្រ)');
+
+            document.getElementById('khqr-body').innerHTML = `
+                <p class="font-bold text-lg mb-1">${t.scanTitle}</p>
+                <p class="text-xs text-gray-500 dark:text-gray-300 mb-4">${t.scanSub}</p>
+                <div class="bg-white p-3.5 rounded-2xl inline-block shadow-inner border border-gray-100">
+                    <div id="khqr-canvas" class="w-[210px] h-[210px] flex items-center justify-center"></div>
+                </div>
+                <div class="mt-4 text-xs opacity-70 uppercase tracking-wider">${t.amount}</div>
+                <div class="text-3xl sm:text-4xl font-extrabold text-[#E1232E]">${moneyText(o, o.total)}</div>
+                <div class="text-xs mt-1 opacity-60">${escapeHtml(o.id)}</div>
+                <div id="khqr-status" class="mt-3 text-sm font-medium"></div>
+                <div class="mt-5 flex flex-col gap-2.5">
+                    <a href="https://t.me/${CONFIG.telegramUsername}?text=${encodeURIComponent(slipMsg)}" target="_blank" rel="noopener noreferrer" onclick="completeManualKhqrOrder()" class="w-full py-3 rounded-xl bg-[#0088CC] hover:bg-[#0077B5] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                        <i data-lucide="send" class="w-4 h-4"></i> ${t.sendSlipTelegram}
+                    </a>
+                    ${CONFIG.khqr.demoConfirmButton ? `<button id="btn-demo-paid" type="button" onclick="onPaid()" class="w-full py-3 rounded-xl bg-[#52796F] hover:bg-[#354F52] text-white font-bold text-sm">${t.demoPaid}</button>` : ''}
+                    <button type="button" onclick="cancelPayment()" class="w-full py-3 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-white/10 dark:hover:bg-white/15 font-bold text-sm transition-colors">${t.cancel}</button>
+                </div>`;
+            openModal('khqr-modal');
+            lucide.createIcons();
+
+            try {
+                await loadQRLib();
+                const box = document.getElementById('khqr-canvas');
+                if (box) {
+                    box.innerHTML = '';
+                    new QRCode(box, { text: o.qr, width: 210, height: 210, correctLevel: QRCode.CorrectLevel.M });
+                }
+            } catch (e) {
+                const box = document.getElementById('khqr-canvas');
+                if (box) box.innerHTML = '<span class="text-xs text-red-500">QR library failed to load</span>';
+            }
+
+            clearInterval(payTimer);
+            clearInterval(pollTimer);
+
+            const tick = () => {
+                const st = document.getElementById('khqr-status');
+                if (!st || !currentOrder) return;
+                const left = o.expiresAt - Date.now();
+                if (left <= 0) {
+                    clearInterval(payTimer);
+                    clearInterval(pollTimer);
+                    st.innerHTML = `<div class="text-red-500 font-bold mb-2">${t.qrExpired}</div>
+                        <button type="button" onclick="regenerateQR()" class="px-5 py-2 rounded-xl bg-[#E1232E] text-white font-bold text-sm">${t.regenerate}</button>`;
+                    const canvas = document.getElementById('khqr-canvas');
+                    if (canvas) canvas.style.opacity = '0.15';
+                    document.getElementById('btn-demo-paid')?.classList.add('hidden');
+                    return;
+                }
+                const m = Math.floor(left / 60000);
+                const s = Math.floor((left % 60000) / 1000);
+                st.innerHTML = `<span class="opacity-80">${t.waiting}</span><br><span class="text-xs opacity-60">${t.expiresIn} ${m}:${String(s).padStart(2, '0')}</span>`;
+            };
+            tick();
+            payTimer = setInterval(tick, 1000);
+
+            if (CONFIG.khqr.useBackendCheck) {
+                pollTimer = setInterval(async () => {
+                    try {
+                        const r = await fetch(`${CONFIG.khqr.apiBase}/api/khqr/status?bill=${encodeURIComponent(o.billNo)}`);
+                        if (!r.ok) return;
+                        const d = await r.json();
+                        if (d.paid) onPaid();
+                    } catch (e) {}
+                }, 3000);
+            }
+        }
+
+        function completeManualKhqrOrder() {
+            if (!currentOrder) return;
+            clearInterval(payTimer);
+            clearInterval(pollTimer);
+            const order = { ...currentOrder, status: 'submitted', paidAt: Date.now() };
+            delete order.qr;
+            saveOrderToHistory(order);
+            cart = [];
+            saveCart();
+            renderCart();
+            lsDel(LS_PENDING);
+            currentOrder = null;
+            closeModal('khqr-modal');
+            showReceipt(order);
+        }
+
+        function regenerateQR() {
+            cancelPayment();
+            openCart();
+        }
+
+        function cancelPayment() {
+            clearInterval(payTimer);
+            clearInterval(pollTimer);
+            closeModal('khqr-modal');
+            lsDel(LS_PENDING);
+            currentOrder = null;
+        }
+
+        function saveOrderToHistory(order) {
+            const orders = lsGet(LS_ORDERS, []);
+            orders.unshift(order);
+            lsSet(LS_ORDERS, orders.slice(0, 30)); // Keep latest 30 orders
+            updateOrdersIndicator();
+        }
+
+        function updateOrdersIndicator() {
+            const orders = lsGet(LS_ORDERS, []);
+            document.getElementById('orders-dot')?.classList.toggle('hidden', !orders.length);
+        }
+
+        function onPaid() {
+            if (!currentOrder) return;
+            clearInterval(payTimer);
+            clearInterval(pollTimer);
+
+            const order = { ...currentOrder, status: 'paid', paidAt: Date.now() };
+            delete order.qr;
+            saveOrderToHistory(order);
+
+            cart = [];
+            saveCart();
+            renderCart();
+            lsDel(LS_PENDING);
+            currentOrder = null;
+            closeModal('khqr-modal');
+            showReceipt(order);
+        }
+
+        function showReceipt(order) {
+            const t = TRANSLATIONS[language];
+            const en = language === 'en';
+            const rows = order.items.map(i => {
+                const nm = en ? i.name_en : i.name;
+                const sz = en ? i.size_en : i.size;
+                return `<div class="flex justify-between gap-3 py-2 text-sm border-b border-dashed border-gray-200 dark:border-[#3E4E4A]">
+                    <div class="min-w-0">
+                        <div class="font-bold truncate">${escapeHtml(nm)}${sz ? ` <span class="font-normal opacity-60">(${escapeHtml(sz)})</span>` : ''}</div>
+                        <div class="text-xs opacity-60">${i.qty} × ${moneyText(order, i.price)}</div>
+                    </div>
+                    <div class="font-bold flex-shrink-0">${moneyText(order, i.price * i.qty)}</div>
+                </div>`;
+            }).join('');
+            const dt = new Date(order.paidAt || order.createdAt).toLocaleString(en ? 'en-GB' : 'km-KH');
+            const heading = order.status === 'paid' ? t.paidOk : t.orderSubmitted;
+
+            document.getElementById('receipt-body').innerHTML = `
+                <div class="text-center mb-4">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-green-100 dark:bg-[#52796F]/25 text-green-600 dark:text-[#84A98C] flex items-center justify-center mb-2.5">
+                        <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-green-700 dark:text-[#84A98C]">${heading}</h3>
+                    <p class="text-xs opacity-60 mt-1">${t.receipt} · ${CONFIG.shopNameEn}</p>
+                </div>
+                <div class="text-xs sm:text-sm space-y-1.5 mb-3">
+                    <div class="flex justify-between"><span class="opacity-60">${t.orderNo}</span><b>${escapeHtml(order.id)}</b></div>
+                    <div class="flex justify-between"><span class="opacity-60">${t.dateLabel}</span><b>${escapeHtml(dt)}</b></div>
+                    ${order.customer?.name ? `<div class="flex justify-between"><span class="opacity-60">${t.customer}</span><b>${escapeHtml(order.customer.name)}</b></div>` : ''}
+                    ${order.customer?.phone ? `<div class="flex justify-between"><span class="opacity-60">${t.tel}</span><b>${escapeHtml(order.customer.phone)}</b></div>` : ''}
+                    <div class="flex justify-between"><span class="opacity-60">${t.method}</span><b>${escapeHtml(order.method || 'KHQR')}</b></div>
+                </div>
+                <div class="border-t border-gray-200 dark:border-[#3E4E4A] mt-2">${rows}</div>
+                ${order.discount > 0 ? `
+                    <div class="flex justify-between text-xs text-green-600 dark:text-[#84A98C] font-bold pt-2">
+                        <span>${t.promoApplied}</span>
+                        <span>-${moneyText(order, order.discount)}</span>
+                    </div>
+                ` : ''}
+                <div class="flex justify-between items-center pt-3">
+                    <span class="uppercase tracking-wider text-xs sm:text-sm opacity-70">${t.total}</span>
+                    <span class="text-2xl sm:text-3xl font-extrabold text-[#2D4F1E] dark:text-[#84A98C]">${moneyText(order, order.total)}</span>
+                </div>
+                <p class="text-center text-xs opacity-60 mt-4">${t.receiptThanks}</p>
+                <div class="no-print mt-5 flex flex-col gap-2.5">
+                    <button type="button" onclick="window.print()" class="w-full bg-gray-100 hover:bg-gray-200 dark:bg-white/10 dark:hover:bg-white/15 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                        <i data-lucide="printer" class="w-4 h-4"></i> ${t.printReceipt}
+                    </button>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="closeModal('receipt-modal')" class="bg-[#84A98C]/20 hover:bg-[#84A98C]/30 text-[#2D4F1E] dark:text-[#EAE8E2] py-3 rounded-xl font-bold text-sm transition-colors">
+                            ${t.continueShopping}
+                        </button>
+                        <button type="button" onclick="goHome()" class="bg-[#52796F] hover:bg-[#354F52] text-white py-3 rounded-xl font-bold text-sm shadow active:scale-95 transition-all flex items-center justify-center gap-1.5">
+                            <i data-lucide="home" class="w-4 h-4"></i> ${t.goHome}
+                        </button>
+                    </div>
+                </div>`;
+            openModal('receipt-modal');
+            lucide.createIcons();
+        }
+
+        // Order History Viewer
+        function openOrdersModal() {
+            const t = TRANSLATIONS[language];
+            const en = language === 'en';
+            const listEl = document.getElementById('orders-list');
+            const orders = lsGet(LS_ORDERS, []);
+
+            if (!orders.length) {
+                listEl.innerHTML = `
+                    <div class="text-center py-12 text-gray-400">
+                        <i data-lucide="receipt" class="w-12 h-12 mx-auto mb-3 opacity-35"></i>
+                        <p class="text-sm font-medium">${t.noOrders}</p>
+                    </div>`;
+            } else {
+                listEl.innerHTML = orders.map((o, idx) => {
+                    const dt = new Date(o.paidAt || o.createdAt).toLocaleString(en ? 'en-GB' : 'km-KH');
+                    const count = o.items.reduce((s, i) => s + i.qty, 0);
+                    return `
+                    <div class="p-4 rounded-2xl bg-gray-50 dark:bg-[#1C2321] border border-gray-100 dark:border-[#3E4E4A] flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="font-bold text-sm text-[#2D4F1E] dark:text-[#84A98C]">${escapeHtml(o.id)}</div>
+                            <div class="text-xs opacity-60 mt-0.5">${escapeHtml(dt)} · ${count} items</div>
+                            <div class="text-sm font-extrabold text-[#E76F51] mt-1">${moneyText(o, o.total)}</div>
+                        </div>
+                        <button type="button" onclick="closeModal('orders-modal'); showReceipt(lsGet(LS_ORDERS, [])[${idx}])" class="px-3.5 py-2 rounded-xl bg-[#52796F] hover:bg-[#354F52] text-white text-xs font-bold flex-shrink-0 transition-colors">
+                            ${t.viewReceipt}
+                        </button>
+                    </div>`;
+                }).join('');
+            }
+            openModal('orders-modal');
+            lucide.createIcons();
+        }
+
+        function goHome() {
+            ['receipt-modal', 'khqr-modal', 'cart-drawer', 'product-modal', 'promo-modal', 'profile-modal', 'request-modal', 'orders-modal']
+                .forEach(closeModal);
+            searchQuery = '';
+            syncSearchInputs('', null);
+            toggleBottomDecor(false);
+            setCategory('plant');
+            window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        }
+    </script>
+</body>
+</html>
